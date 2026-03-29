@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ai.arcsoft.com.cn)",
+      "Bash(cat:*)",
+      "Read(/D:\\K/**)",
+      "Bash(find:*)",
+      "Bash(copy:*)",
+      "Bash(dir:*)",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(where:*)",
+      "Bash(node:*)",
+      "Bash(npm install:*)",
+      "Bash(py:*)",
+      "Bash(/c/Users/Administrator/AppData/Local/Microsoft/WindowsApps/python.exe:*)",
+      "Bash(cmd:*)",
+      "Bash(npm search:*)"
+    ],
+    "defaultMode": "acceptEdits"
+  }
+}

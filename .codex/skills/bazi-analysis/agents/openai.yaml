@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "八字命理分析"
+  short_description: "排四柱、看大运流年与用神"
+  default_prompt: "Use $bazi-analysis to analyze a person's BaZi, DaYun, and annual luck from their birth information."
