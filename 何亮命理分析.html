@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>何亮命理分析</title>
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --paper: rgba(255, 249, 240, 0.95);
+      --ink: #2d221b;
+      --muted: #6d5c4e;
+      --accent: #8f4f2a;
+      --accent-soft: #ead6c2;
+      --line: #d8c4b1;
+      --good: #44624a;
+      --warn: #9a6a35;
+      --alert: #8b342d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(143, 79, 42, 0.14), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(234, 214, 194, 0.65), transparent 30%),
+        linear-gradient(180deg, #fbf6ef 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 40px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 16px 48px rgba(51, 34, 24, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(234, 214, 194, 0.35);
+      border: 1px solid rgba(216, 196, 177, 0.75);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(234, 214, 194, 0.55), rgba(255, 249, 240, 0.9));
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fcf6ee;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .year-block h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 18px, 1080px);
+        padding-top: 14px;
+      }
+
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析</span>
+      <h1>何亮命理分析</h1>
+      <p class="subtitle">
+        命主为何亮，男，出生于四川成都。以下内容以你提供的八字
+        “乙丑年、丙戌月、庚辰日、丁亥时”为基础，结合五行气势与流年变化做整体解读，
+        重点放在感情运势，并对 2025 年与 2026 年做较细致的展开。
+      </p>
+      <div class="meta">
+        <div class="meta-item">
+          <strong>基本盘</strong>
+          庚金日主，生于戌月，地支见丑、戌、辰三重土，印星偏厚，命局土金之气较重。
+        </div>
+        <div class="meta-item">
+          <strong>命局特点</strong>
+          火透丙丁，时支见亥水，形成“土厚生金、火来锻金、水作调候”的格局，内在刚硬，外在克制。
+        </div>
+        <div class="meta-item">
+          <strong>性格取向</strong>
+          行事重原则，判断快，责任感强，不喜欢失控局面，但情绪常压在心里，不轻易示弱。
+        </div>
+        <div class="meta-item">
+          <strong>感情关键词</strong>
+          慢热、谨慎、标准高，真正投入后很认真，但容易因为表达不够柔软而造成距离感。
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局总述</h2>
+        <span class="tag">庚金日主 / 土厚火透 / 情感重实际</span>
+        <p>
+          庚金坐辰，月令又在戌，年支见丑，土气十分明显。土旺则生金，说明命主的底层性格偏稳、
+          重承诺、能扛事，也代表人生很多关键节点都要靠自己稳扎稳打推进，不太适合一味投机。
+        </p>
+        <p>
+          丙丁官杀透出，说明内心一直有对秩序、成就、位置的要求，做事不愿太松散，也不喜欢被人轻视。
+          这种组合在事业上有冲劲，但在感情里容易变成标准感强、控制感偏重，需要学会把“讲道理”
+          转化成“讲感受”。
+        </p>
+        <div class="highlight">
+          命局最关键的地方在于：外在很能扛，内心其实需要被理解。只要长期处于高压、少表达、少陪伴的状态，
+          感情关系就容易先冷后硬，最后进入谁都不肯先低头的局面。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">感情主轴</h2>
+        <span class="tag">本次分析重点</span>
+        <p>
+          男命以财星为伴侣缘。庚金所克为木，命局年干透乙木，辰中亦藏乙，说明并非无姻缘，而是姻缘来得不算少，
+          但多带现实条件、距离感、节奏不统一的问题。换句话说，能遇到合适对象，但不一定总能在合适的时间把关系稳住。
+        </p>
+        <ul>
+          <li>优点是重责任，一旦认定关系，多半愿意投入资源、时间与担当。</li>
+          <li>弱点是表达偏硬，容易把关心说成要求，把担心说成挑剔。</li>
+          <li>情感中的核心课题不是“有没有人”，而是“能不能持续让关系保持温度”。</li>
+        </ul>
+        <div class="highlight">
+          对命主来说，真正旺感情的方法，不是盲目增桃花，而是降低防御、增加回应、减少冷处理。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">健康分析</h2>
+        <span class="tag">土金偏重，火水交见</span>
+        <p>
+          命局土重金强，通常代表体质底盘不差，抗压能力也较强，但“能扛”不等于“没消耗”。
+          长期累积之后，反而更容易在脾胃、呼吸系统、咽喉、口腔、皮肤干燥、睡眠节律上体现出来。
+        </p>
+        <ul>
+          <li>土旺要注意脾胃、消化、口腔、湿热与代谢负担，饮食过重过晚时更明显。</li>
+          <li>火透天干，心火、焦躁、熬夜后睡眠浅的问题容易阶段性出现。</li>
+          <li>时支亥水能调候，但也提示情绪压力、夜间思虑、作息混乱会直接影响精力恢复。</li>
+        </ul>
+        <p>
+          健康运势的关键不在突发大病象，而在于“长期透支后的慢性失衡”。如果工作期持续压榨自己，
+          身体多半不会立刻倒下，但会用失眠、胃口失调、炎症反复来提醒。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业分析</h2>
+        <span class="tag">责任驱动型</span>
+        <p>
+          庚金带官杀，事业上不怕规则、不怕难题，适合做需要执行力、判断力、责任心的方向。
+          命主更适合在有结构、有资源、讲结果的环境中发力，而不是在全凭情绪与人情的场域里消耗。
+        </p>
+        <ul>
+          <li>适合走管理、技术执行、项目推进、资源整合、经营决策类路线。</li>
+          <li>工作风格偏直接，擅长解决问题，但要避免因为过于强调效率而忽略团队感受。</li>
+          <li>事业运通常是先压后起，越到中年越能体现稳定价值。</li>
+        </ul>
+        <div class="highlight">
+          事业上的真正优势不是冒进，而是耐压和收口能力。很多别人扛不住的阶段，命主反而能撑过去。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">感情深度分析</h2>
+        <span class="tag">着重分析感情运势</span>
+        <p>
+          命主的感情模式，通常不是主动型热烈追求，而是观察、判断、确认价值之后再投入。这样做的好处是关系起点较稳，
+          坏处是容易在前期显得冷、慢、难接近。若遇到敏感型或需要高情绪反馈的对象，常会被误解为不够在意。
+        </p>
+        <p>
+          乙木财星透年，说明命主对伴侣其实有明确审美与要求，倾向欣赏温和、有分寸、气质型、懂沟通的人。
+          但命局土金重，内心的防守也重，一旦经历过情感消耗或现实压力，容易在关系里先考虑风险，再考虑浪漫。
+        </p>
+        <ul>
+          <li><span class="good">有利面：</span>重承诺、愿负责、愿意给稳定感，进入正式关系后不轻浮。</li>
+          <li><span class="warn">隐忧点：</span>容易嘴硬心软，遇到矛盾时先讲逻辑，后讲情绪，常把亲密关系处理成项目管理。</li>
+          <li><span class="alert">高风险点：</span>工作压力大时，最容易在感情中减少回应、减少陪伴、减少解释，令对方产生被冷落感。</li>
+        </ul>
+        <div class="highlight">
+          感情上的破局方式很明确：第一，少用猜测代替沟通；第二，少用沉默处理矛盾；第三，重要关系里要建立固定陪伴与反馈机制。
+          命主不是没有感情运，而是感情运要靠“经营”才能真正落地。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 与 2026 流年详解</h2>
+        <span class="tag">重点看感情、事业、健康</span>
+
+        <div class="year-block">
+          <h3>2025 年 乙巳流年</h3>
+          <div class="pill-row">
+            <span class="pill">财星透出</span>
+            <span class="pill">感情活跃</span>
+            <span class="pill">巳亥相冲</span>
+            <span class="pill">变化明显</span>
+          </div>
+          <p>
+            2025 年天干见乙木，为命主的财星，感情主题明显抬头。这一年通常会更容易遇到让自己在意的人，
+            或者已有关系进入“谈未来、谈现实、谈去留”的关键阶段。对于单身者，这是桃花显化、愿意接触、愿意推进的一年；
+            对于有伴侣者，则是关系接受检验的一年。
+          </p>
+          <p>
+            但地支巳与原局亥时相冲，属于明显的动象。这个“动”一方面会带来桃花与机会，另一方面也带来情绪起伏、
+            节奏打乱、异地、临时变化、口舌摩擦。感情上最怕的不是没有机会，而是因为双方作息、距离、沟通方式不同，
+            把原本能成的关系推远。
+          </p>
+          <ul>
+            <li><span class="good">感情：</span>单身者容易出现看得上、聊得来的人，尤其在社交扩张、工作合作、朋友牵线中更有机会。若已经有对象，2025 年适合把模糊关系谈清楚，但必须避免冷战与拖延。</li>
+            <li><span class="warn">感情风险：</span>乙木虽现，但巳亥冲会放大急躁、误会、忽冷忽热。容易出现一时靠近、一时退缩，或因现实安排改变而让关系卡住。</li>
+            <li><span class="good">事业：</span>事情会多，责任会重，节奏偏忙。适合争取资源、岗位、项目，但要防止因为工作太满而牺牲感情经营。</li>
+            <li><span class="warn">健康：</span>巳火冲亥水，注意睡眠、血压波动、情绪内耗、炎症、上火与肠胃问题，出差熬夜时更明显。</li>
+          </ul>
+          <div class="highlight">
+            2025 年最关键的感情建议：有机会时要主动推进，有矛盾时要当面说清。只要进入“我以为你知道、你以为我不在意”的模式，
+            这年就容易把桃花变成擦肩而过。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年 丙午流年</h3>
+          <div class="pill-row">
+            <span class="pill">官星加重</span>
+            <span class="pill">事业压强上升</span>
+            <span class="pill">情绪更直</span>
+            <span class="pill">感情需稳</span>
+          </div>
+          <p>
+            2026 年丙午，火气明显增强。对庚金日主来说，这是规则、责任、压力同步上升的一年。事业上有更强的上位心、
+            竞争心与执行需求，人会比 2025 年更忙，也更容易处在“必须扛住”的位置。外部看似有冲劲，内部其实更容易累。
+          </p>
+          <p>
+            感情层面则要特别注意：这一年并不是没有缘分，而是事业心和控制感会明显压过柔软度。若 2025 年已建立关系，
+            2026 年就是把关系稳定下来还是因压力变冷的分水岭；若 2025 年错过了合适的人，2026 年再想重启，难度会比前一年更高。
+          </p>
+          <ul>
+            <li><span class="warn">感情：</span>更容易因忙碌、情绪硬、说话直而影响亲密感。关系中的关键词不是“追求”，而是“维护”。</li>
+            <li><span class="alert">感情风险：</span>若这一年把伴侣当成默认理解自己的人，却忽略回应、陪伴与解释，关系会出现明显降温。</li>
+            <li><span class="good">事业：</span>利于承担更大职责、提升职位、争取核心项目，表现欲和执行力都很强，但代价是精神紧绷。</li>
+            <li><span class="warn">健康：</span>火旺克金，重点看心火、血压、眼疲劳、睡眠质量与焦躁感，越忙越要守住作息。</li>
+          </ul>
+          <div class="highlight">
+            2026 年的感情经营原则只有一句话：不要把稳定关系当成理所当然。越熟的人，越需要持续表达与明确照顾。
+          </div>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年感情结论</h2>
+        <span class="tag">2025 更利开启，2026 更考验维护</span>
+        <p>
+          如果只从感情走势看，2025 年比 2026 年更有“启动”和“靠近”的意味。2025 年财星到位，机会感更强，
+          容易有新对象、新互动、新判断；2026 年则更像现实考题，考的是你有没有把感情真正放进日程和生活。
+        </p>
+        <ul>
+          <li>单身者：2025 年宜主动，不宜太挑节奏；看到合适对象应尽快建立持续联系。到 2026 年若还处于暧昧拖延，关系热度容易下降。</li>
+          <li>有伴侣者：2025 年适合推进关系、谈婚论嫁、谈长期安排，但必须先把沟通模式理顺。2026 年重点是抗压与陪伴，避免因工作压强影响亲密度。</li>
+          <li>若曾有旧情未了：2025 年有重新联系、重新评估的可能；2026 年则更偏向定局，不太利长期反复。</li>
+        </ul>
+        <div class="highlight">
+          命主未来两年最需要记住的是：真正伤感情的，往往不是大矛盾，而是持续的冷淡、缺席、迟回应。只要把这几点守住，
+          感情运会比表面看起来顺得多。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">实用建议</h2>
+        <span class="tag">把运势落到行动</span>
+        <ul>
+          <li>感情上少用“理所当然”心态，多做明确表达，尤其是忙的时候也要主动给回应。</li>
+          <li>2025 年若出现合适对象，宜趁热推进见面、确定关系、谈边界，不宜长期含糊。</li>
+          <li>2026 年事业上升时，必须预留稳定陪伴时间，否则关系容易被工作侵占。</li>
+          <li>健康上重点管住熬夜、酒局、重口饮食与长期压抑情绪，这些都会直接影响运势发挥。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于传统八字命理逻辑作趋势解读，适合作为个人观察与规划参考。
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>龙宇命理分析</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffaf3;
+      --ink: #2f241d;
+      --muted: #6b5b4f;
+      --accent: #9b5c2e;
+      --accent-soft: #ead8c5;
+      --line: #dbc7b3;
+      --good: #486b4a;
+      --warn: #9c6a2f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(155, 92, 46, 0.12), transparent 32%),
+        linear-gradient(180deg, #f8f2e9 0%, var(--bg) 100%);
+      line-height: 1.75;
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+
+    .hero,
+    .card {
+      background: rgba(255, 250, 243, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(58, 37, 20, 0.08);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(28px, 4vw, 42px);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta div {
+      padding: 14px 16px;
+      background: rgba(234, 216, 197, 0.35);
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 16px;
+      background: #fcf6ee;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .year-block h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .tone-soft {
+      color: var(--warn);
+    }
+
+    .tone-hard {
+      color: #7a2b22;
+      font-weight: 700;
+    }
+
+    .tone-direct {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100% - 20px, 980px);
+        padding-top: 14px;
+      }
+
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .card {
+        border-radius: 16px;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析</span>
+      <h1>龙宇命理分析</h1>
+      <p class="subtitle">
+        命主：龙宇，女，出生于四川成都。排盘以你提供的八字
+        “甲申年、庚午月、己未日、乙丑时”为基础进行整体解读，重点聚焦健康、爱情、事业以及 2025 至 2026 年的发展节奏。
+      </p>
+      <div class="meta">
+        <div><strong>日主：</strong>己土</div>
+        <div><strong>命局气势：</strong>夏月土旺，火土偏盛</div>
+        <div><strong>个性底色：</strong>抗压强、主见足、不轻易服人</div>
+        <div><strong>核心课题：</strong>学会收锋芒，稳定节奏，先立身后谈感情</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card full">
+        <h2 class="section-title">整体命势</h2>
+        <p>
+          己土日主生在午月，火旺土燥，命局自带执行力、忍耐力和承担意识。你的优势不是“灵感型爆发”，而是“扛得住、做得完、最后能成事”。但也正因为土火偏重，容易在年轻阶段显得较倔，决定了就不想回头，内心标准高，对人对己都不算宽松。
+        </p>
+        <p>
+          年柱甲申、时柱乙丑带来外界规则、竞争压力与现实责任，这类命局往往在学生时代就会感到“想得多、顾虑早”，不太像完全无忧无虑的类型。优点是成熟早，缺点是容易心里绷得太紧，很多事情不说，但一直放在心里。
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">步入社会前</span>
+        <h2 class="section-title">学历阶段简述</h2>
+        <p><strong>小学阶段：</strong>基础运势偏稳，适合循序渐进型成长，表现未必最跳，但抗压和适应性并不差。</p>
+        <p><strong>初中阶段：</strong>开始明显出现自我要求，容易因成绩、比较、师长期待而给自己加压。</p>
+        <p><strong>高中阶段：</strong>心性更硬，目标感增强，但情绪负担也更重，属于表面稳、内里不轻松的阶段。</p>
+        <p><strong>大学阶段：</strong>开始真正形成职业意识，不再只看分数，更会考虑现实出路、人际资源和未来落点。</p>
+      </article>
+
+      <article class="card">
+        <span class="tag">命理重点</span>
+        <h2 class="section-title">三大关键词</h2>
+        <ul>
+          <li><strong>健康：</strong>重在调节，不宜长期熬耗。</li>
+          <li><strong>爱情：</strong>不是没有桃花，是容易遇到不够成熟、控制欲强或边界感差的人。</li>
+          <li><strong>事业：</strong>越早接触现实环境，越能拉开与同龄人的差距。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="tag">健康</span>
+        <h2 class="section-title">健康分析</h2>
+        <p class="tone-soft">
+          命局火土偏旺，意味着整个人的消耗方式更像“慢慢燥、慢慢累”，不是一下子倒下，而是容易在作息紊乱、情绪堆积、饮食失衡后，通过身体的小信号提醒你该停一停。
+        </p>
+        <p>
+          需要多留意的方向，通常会落在脾胃消化、作息节律、内分泌平衡、口腔咽喉、皮肤状态以及因紧绷带来的疲劳感。尤其在学习压力大、进入职场适应期、长期晚睡时，这些问题更容易被放大。
+        </p>
+        <p>
+          这类命局最忌“觉得自己还能扛”。你确实能扛，但扛久了就容易把小问题拖成反复。规律饮食、稳定睡眠、少寒凉刺激、保持轻度持续运动，比偶尔一次猛补更适合你。
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="tag">爱情</span>
+        <h2 class="section-title">爱情分析</h2>
+        <p class="tone-hard">
+          你的感情不是“缺机会”，而是“不能乱接”。命局里异性缘并不弱，但真正适合你的对象必须稳、清醒、讲责任。只会说、不会做，只会靠近、不给结果的人，碰了就是浪费时间。
+        </p>
+        <p>
+          你在关系里并不软弱，甚至有点主控欲和判断力，一旦看出对方不成熟，心里会立刻减分。但问题在于，年轻阶段也容易被“表面热烈、嘴上有承诺”的人短暂打动。这里必须说得直接一点：没有行动兑现的感情，尽早切掉，不要反复观察，不要替对方找借口。
+        </p>
+        <p>
+          你的正缘更偏现实型，不一定是最会制造浪漫的人，但多半更重落地、重安排、重未来。越往后走，择偶标准越务实，感情质量反而越高。先把自己的路走稳，感情自然不会差。
+        </p>
+      </article>
+
+      <article class="card full">
+        <span class="tag">事业</span>
+        <h2 class="section-title">事业分析</h2>
+        <p class="tone-direct">
+          你不适合太虚的路子，适合能看结果、讲能力、看执行、看稳定积累的方向。空谈理想、长期不落地的环境，会直接消耗你。
+        </p>
+        <p>
+          你的事业起势点不在“天赋惊艳全场”，而在“抗压、耐磨、能把复杂事情长期推进”。这意味着你适合往专业线、管理线、运营执行线、项目推进线发展，也适合进入制度明确、晋升路径清楚、能靠经验沉淀价值的领域。
+        </p>
+        <p>
+          说得更直接些：你越早接受社会规则，越早建立职业纪律，越容易赢。拖延、摇摆、频繁换方向，对你最伤。先把一个方向做深，再谈转型，效果才会出来。
+        </p>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 年详细分析</h2>
+        <div class="year-block">
+          <h3>2025 年：乙巳年</h3>
+          <div class="pill-row">
+            <span class="pill">关键词：转折</span>
+            <span class="pill">关键词：选择</span>
+            <span class="pill">关键词：关系筛选</span>
+          </div>
+          <p>
+            2025 年对你来说不是平推的一年，而是明显带有“阶段切换”意味的一年。乙木透出，巳火临身，外部机会会增多，但同时也意味着竞争、比较、压力同步上升。你会更清楚地意识到，很多事情不能再按学生心态处理，而要开始按结果和现实成本来判断。
+          </p>
+          <p class="tone-soft">
+            健康上，2025 年容易因为忙、急、睡眠不稳定而出现状态起伏，尤其是熬夜、饮食不规律后，身体会通过疲乏、上火、肠胃不舒适等方式提醒你。问题不一定重，但反复性要注意，越拖越烦。
+          </p>
+          <p class="tone-hard">
+            感情上，2025 年桃花是有的，但质量参差不齐。容易遇到看上去热情、主动、会表达的人，但真正能不能承担关系责任，要看得很严。凡是节奏太快、暧昧太久、承诺很多却迟迟不落实的对象，直接判掉，不值得耗。
+          </p>
+          <p class="tone-direct">
+            事业和学业衔接上，2025 年是你开始形成职业判断的一年。实习、兼职、社会接触、技能沉淀都会比过去更重要。别只盯着“喜欢不喜欢”，先看这个方向能不能给你能力、资源和履历。能给你硬价值的事，优先做。
+          </p>
+          <p>
+            如果 2025 年有面临毕业、实习、考编、考研、求职等选择，这一年最忌优柔寡断。你一旦方向确定，执行力很强；但若迟迟不定，会白白消耗运势。建议采用“先上岸、再优化”的策略，比空等更适合你。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2026 年详细分析</h2>
+        <div class="year-block">
+          <h3>2026 年：丙午年</h3>
+          <div class="pill-row">
+            <span class="pill">关键词：发力</span>
+            <span class="pill">关键词：曝光</span>
+            <span class="pill">关键词：现实定型</span>
+          </div>
+          <p>
+            2026 年火势更旺，属于“推着你往前走”的一年。它的特点不是安稳，而是节奏快、要求高、外界对你的关注度也会提升。只要前一年方向立住，2026 年就容易把成果推出来；如果 2025 年还在摇摆，到了 2026 年压力会明显放大。
+          </p>
+          <p class="tone-soft">
+            健康方面，2026 年更要注意劳逸平衡。火旺之年，人的状态容易表现为精神绷得紧、脾气急、作息乱、恢复慢。表面看你还能撑，但内里消耗会比想象中大。凡是长期晚睡、情绪压着不处理的习惯，都会在这一年更加明显地反馈出来。
+          </p>
+          <p class="tone-hard">
+            感情方面，2026 年不适合玩试探。喜欢就看行动，不合适就拉开距离。你这一年的情感判断会更现实，也更果断。说白了，不稳定的人会被你直接淘汰，拖泥带水的关系也很难继续。若遇到真正靠谱的人，关系反而更容易谈得清楚、定得下来。
+          </p>
+          <p class="tone-direct">
+            事业方面，2026 年是可以抢位置的一年。无论是正式工作、转正、岗位竞争、能力展示，还是进入更高要求的平台，这一年都要主动争。你不争，机会会被更会表现的人拿走；你敢争，反而能凭稳定执行和抗压能力站住脚。
+          </p>
+          <p>
+            这一年尤其适合建立个人专业标签，比如某项技能特别稳、某类事务你最能扛、某个岗位交给你最放心。你需要的不是泛泛而谈的“我都可以”，而是明确的“这件事我做得最好”。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">结论</h2>
+        <p>
+          你的命局本质是先紧后稳，先磨后成。早年的压力感和较强的自我要求，并不是坏事，它们会在你进入现实环境后转化成竞争力。真正要注意的只有两点：第一，不要长期透支身体；第二，不要把时间浪费在低质量关系上。
+        </p>
+        <p>
+          2025 年重在选路，2026 年重在抢位。前者决定你走向哪里，后者决定你能不能站住。把节奏守住，把执行拉满，你的事业上升会比感情更早、更明显。
+        </p>
+      </article>
+    </section>
+
+    <p class="footer">本页内容基于传统命理语境整理，仅供个人参考。</p>
+  </main>
+</body>
+</html>
