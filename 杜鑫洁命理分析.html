@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杜鑫洁命理分析</title>
+  <style>
+    :root {
+      --bg: #f6efe7;
+      --paper: rgba(255, 250, 244, 0.95);
+      --ink: #2f241f;
+      --muted: #6f5d52;
+      --accent: #a05933;
+      --accent-soft: #efdbc8;
+      --line: #dcc7b6;
+      --rose: #b25b6a;
+      --good: #4c6b51;
+      --warn: #9b6c35;
+      --alert: #8a3e36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(178, 91, 106, 0.12), transparent 26%),
+        radial-gradient(circle at left 20%, rgba(239, 219, 200, 0.8), transparent 30%),
+        linear-gradient(180deg, #fcf7f1 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1060px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 40px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 16px 44px rgba(61, 37, 21, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(239, 219, 200, 0.34);
+      border: 1px solid rgba(220, 199, 182, 0.8);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(239, 219, 200, 0.58), rgba(255, 250, 244, 0.92));
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fdf6ee;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .year-block h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 18px, 1060px);
+        padding-top: 14px;
+      }
+
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析</span>
+      <h1>杜鑫洁命理分析</h1>
+      <p class="subtitle">
+        命主为杜鑫洁，女，出生于北京市。以下内容以你提供的八字
+        “丙戌年、乙未月、壬戌日、丁未时”为基础，结合五行气势、命局结构与 2025 至 2026
+        年流年变化进行整理，重点放在感情运势，并兼顾事业发展。
+      </p>
+      <div class="meta">
+        <div class="meta-item">
+          <strong>日主核心</strong>
+          壬水日主，生于未月，地支两戌两未，土火之气偏厚，日主不算轻浮，反而带有明显的内压感。
+        </div>
+        <div class="meta-item">
+          <strong>命局特点</strong>
+          官杀火透，财星土旺，水被土火围住，说明现实感早、责任感重，很多事会先考虑后果再投入。
+        </div>
+        <div class="meta-item">
+          <strong>性格底色</strong>
+          外表常给人温和、讲理的印象，内里其实有主见、有防备，不会轻易把全部情绪摊开。
+        </div>
+        <div class="meta-item">
+          <strong>感情关键词</strong>
+          慢热、挑人、重安全感、怕受伤，真正动心后会很认真，但前期不容易完全放松。
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局总述</h2>
+        <span class="tag">壬水日主 / 土火偏重 / 情感谨慎</span>
+        <p>
+          壬水本应流动、灵活，但命局中两未两戌重土成势，年时又见丙丁火，形成“土重制水、火来催压”的格局。这样的组合，往往不属于单纯感性型，
+          而是很早就懂得现实、边界、得失。命主对外不一定强势，但内在控制感并不弱，尤其在重要关系里，更在意稳定、可靠和长期性。
+        </p>
+        <p>
+          这种命局的优点是做人有分寸、做事有承担，不容易轻佻；但隐忧也很明确，就是心里容易绷得太紧。很多情绪并不是没有，而是习惯先忍、先看、
+          先判断，这会让别人觉得你不够热烈，甚至误会你并没有那么在意。
+        </p>
+        <div class="highlight">
+          命主的人生主线，不是“有没有机会”，而是“能不能在压力与防备里保留柔软”。这一点在感情上尤其关键。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业分析</h2>
+        <span class="tag">适合稳扎稳打的发展路径</span>
+        <p>
+          命局土火偏重，说明命主对于规则、秩序、结果有天然敏感度。事业上不太适合长期处于完全无结构、全靠情绪推动的环境，更适合有节奏、有目标、
+          能逐步累积能力与资源的路线。只要方向清晰，执行力和韧性都不差。
+        </p>
+        <ul>
+          <li>适合教育、管理、行政、项目推进、内容统筹、数据分析、法律规则类、医学护理类等偏稳健型路径。</li>
+          <li>不怕吃阶段性苦，真正优势在于能长期坚持，而不是一时爆发。</li>
+          <li>需要避免因顾虑太多而迟迟不敢定方向，否则容易陷入想很多、推进很慢的状态。</li>
+        </ul>
+        <div class="highlight">
+          事业上越早建立自己的节奏和方法论，越容易把命局中的压力感转化成竞争力。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">感情深度分析</h2>
+        <span class="tag">本次重点分析</span>
+        <p>
+          女命看感情，往往重点看官杀星。命主八字中丙火、丁火透出，官杀并不弱，说明并非没有感情缘分，反而说明异性缘和恋爱机会并不算少。
+          但问题在于，火被厚土包裹、日主壬水又受土火夹制，感情不容易走轻松路线，往往带着现实条件、心理防备、节奏不一致等问题。
+        </p>
+        <p>
+          你对待感情并不是随便试试的类型。真正进入一段关系前，会下意识评估对方是否靠谱、是否稳定、是否会给自己添乱。这个判断机制本身没有错，
+          但也容易让你在感情前期显得慢热、疏离、甚至有点难靠近。若遇到热情型对象，对方可能会觉得你回馈不够；若遇到不成熟对象，你又会很快失去耐心。
+        </p>
+        <ul>
+          <li><span class="good">有利面：</span>一旦认定关系，投入度并不低，重承诺、重责任，也愿意为长期关系付出。</li>
+          <li><span class="warn">隐忧点：</span>容易把不安藏起来，表面讲道理，内心其实很在意；若长期得不到回应，就会慢慢降温。</li>
+          <li><span class="alert">高风险点：</span>最怕遇到态度反复、承诺落不了地、只会制造情绪拉扯的人，这类关系会明显消耗你。</li>
+        </ul>
+        <p>
+          从命局看，命主的感情课题不是“有没有桃花”，而是“如何把心门打开给对的人，又如何及时筛掉不稳定的人”。你真正适合的对象，不一定是最会说甜言蜜语的，
+          而是情绪稳定、做事有分寸、愿意给你安全感并能兑现承诺的人。
+        </p>
+        <div class="highlight">
+          感情经营的关键在于两点：第一，少用沉默测试对方；第二，少把受伤感包成冷淡。只要你愿意更直接表达需求，感情运会比表面看到的顺得多。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 与 2026 流年详解</h2>
+        <span class="tag">重点看感情，其次看事业</span>
+
+        <div class="year-block">
+          <h3>2025 年 乙巳流年</h3>
+          <div class="pill-row">
+            <span class="pill">伤官引动</span>
+            <span class="pill">感情机会增多</span>
+            <span class="pill">情绪起伏明显</span>
+            <span class="pill">关系进入试探期</span>
+          </div>
+          <p>
+            2025 年天干乙木透出，为壬水日主的伤官；地支巳火到位，为感情中的官星之气被引动。这一年最明显的主题，是内心想法变多、表达欲增强，
+            对感情也会比过去更敏感、更在意。对于单身者来说，2025 年不是没有机会，反而是比较容易出现让你心里起波动的人。
+          </p>
+          <p>
+            但乙木伤官透出，也意味着挑剔感、判断欲、对关系的反复衡量会增强。你一边会被某些人吸引，一边又会忍不住去分析对方值不值得、稳不稳、
+            有没有未来。这种状态会让 2025 年的感情呈现出“有机会，但不够轻松”的特征。
+          </p>
+          <ul>
+            <li><span class="good">感情机会：</span>有遇见新对象、暧昧升温、社交扩展后出现缘分的可能，尤其容易在学习、工作、朋友圈延伸中出现互动。</li>
+            <li><span class="warn">感情波动：</span>伤官见官的味道开始出现，容易因为表达太直接、想太多、太快下判断，而把原本可以推进的关系卡住。</li>
+            <li><span class="alert">重点风险：</span>容易遇到让你心动但不够稳定的人，或者关系前期热度高、后期推进慢，形成拉扯感。</li>
+            <li><span class="good">事业表现：</span>思维比过去活，学习力增强，适合主动争取机会、展示能力、参加竞争，但要防止情绪影响持续度。</li>
+          </ul>
+          <p>
+            如果 2025 年出现喜欢的人，这一年最重要的不是一味等对方来证明，而是尽量把关系节奏拉清楚。命主在这一年很容易因为过度观察、反复确认，
+            错过最佳推进窗口。对单身者来说，宜主动建立稳定联系；对已有暧昧关系者来说，宜把边界、态度、未来意愿谈明白。
+          </p>
+          <div class="highlight">
+            2025 年的感情建议很明确：不要让“想太多”替代“说清楚”。这一年有桃花，也有筛选，越模糊越消耗，越明确越顺。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年 丙午流年</h3>
+          <div class="pill-row">
+            <span class="pill">官星增强</span>
+            <span class="pill">感情主题加重</span>
+            <span class="pill">现实压力上升</span>
+            <span class="pill">定关系或分高下</span>
+          </div>
+          <p>
+            2026 年丙午，火势明显增强。对女命壬水而言，火就是感情与伴侣星，这说明 2026 年感情主题比 2025 年更强，也更容易出现让你认真对待、
+            或者必须给出态度的关系。若说 2025 年更像是试探、靠近、心动，那么 2026 年更像是决定这段关系能不能真正落地。
+          </p>
+          <p>
+            但问题也在这里。火太旺时，命主会明显感受到压力感上升，容易在感情中既想要安全感，又怕被关系束缚；既希望对方明确，又会对对方的控制、
+            节奏、态度变得更敏感。换句话说，2026 年虽然是感情运较强的一年，却也更容易出现情绪冲撞和现实考验。
+          </p>
+          <ul>
+            <li><span class="good">感情推进：</span>若 2025 年已经认识合适对象，2026 年有望进一步明确关系、提升承诺感，甚至谈到更长期安排。</li>
+            <li><span class="warn">感情考验：</span>若对方不够成熟、不够稳定，2026 年问题会暴露得更快，不太适合继续暧昧不明。</li>
+            <li><span class="alert">情绪风险：</span>容易因为对方的态度、回应速度、现实安排而产生较强不安，一旦进入冷处理，关系就会迅速降温。</li>
+            <li><span class="good">事业表现：</span>目标感更强，适合冲成绩、冲名次、冲机会，但也会占用情感经营的精力，需要平衡。</li>
+          </ul>
+          <p>
+            2026 年对感情最大的提醒，是不要在高压状态下做极端判断。你这一年会比平时更想要确定性，但越想立刻得到答案，越容易把关系推向对抗。
+            合适的做法，是把自己的需求讲明，同时观察对方是否有持续兑现能力，而不是只看一时热度。
+          </p>
+          <div class="highlight">
+            2026 年是感情定型年。适合的关系会更稳，不适合的关系也会更快显形。感情的关键不在桃花多少，而在你是否选对人、讲清需求、守住边界。
+          </div>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年感情结论</h2>
+        <span class="tag">2025 宜靠近，2026 宜定性</span>
+        <p>
+          只看感情走势，2025 年更像是机会浮现、关系试探、心动增多的一年；2026 年则更像把关系推到台面上，要求你判断“值不值得继续、能不能真正稳定”。
+          因此，若 2025 年有合适对象，宜尽早建立明确联系，不宜长期暧昧拖着；到了 2026 年，拖得越久，情绪压力越大，关系越容易因为细节摩擦而降温。
+        </p>
+        <ul>
+          <li>单身者：2025 年适合主动接触、主动了解，2026 年适合筛选、定关系。</li>
+          <li>有暧昧者：2025 年要谈清态度，2026 年要看兑现能力，不宜只凭感觉继续。</li>
+          <li>若曾有旧情：2025 年可能出现回头联系或重新评估，2026 年则更偏向看结果，不利长期反复。</li>
+        </ul>
+        <div class="highlight">
+          命主未来两年的感情主线，并不是“会不会恋爱”，而是“会不会遇到真正能让自己安心的人”。只要守住清晰表达和现实筛选，感情运并不差。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">实用建议</h2>
+        <span class="tag">把运势落到行动</span>
+        <ul>
+          <li>感情上少靠猜，重要关系尽量说清楚，不要让冷淡代替受伤表达。</li>
+          <li>2025 年若出现不错对象，宜增加见面和持续互动，不要因为想太多而自己后退。</li>
+          <li>2026 年若关系进入推进期，要看对方是否稳定、负责、能兑现，而不是只看会不会说。</li>
+          <li>事业上先把自己的学习或职业节奏稳住，感情运反而会更顺，因为你的安全感首先来自自身秩序。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于传统八字命理语境作趋势分析，仅供个人参考与自我观察，不作为现实决策的唯一依据。
+    </p>
+  </main>
+</body>
+</html>
