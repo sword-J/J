@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈海燕命理分析</title>
+  <style>
+    :root {
+      --bg: #f8f0e8;
+      --paper: rgba(255, 251, 246, 0.95);
+      --ink: #2f241f;
+      --muted: #6c5b51;
+      --accent: #9f5632;
+      --accent-soft: #f1dcc9;
+      --rose: #b85d69;
+      --line: #e1ccba;
+      --good: #4f6954;
+      --warn: #9a6b38;
+      --alert: #8d4339;
+      --shadow: 0 18px 50px rgba(61, 37, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(184, 93, 105, 0.12), transparent 28%),
+        radial-gradient(circle at left 18%, rgba(241, 220, 201, 0.78), transparent 32%),
+        linear-gradient(180deg, #fdf8f3 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 42px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(241, 220, 201, 0.35);
+      border: 1px solid rgba(225, 204, 186, 0.88);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(241, 220, 201, 0.58), rgba(255, 251, 246, 0.94));
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fdf7ef;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100%, calc(100% - 18px));
+        padding: 14px 0 28px;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      p, ul {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析 / 事业感情重点版</span>
+      <h1>陈海燕命理分析</h1>
+      <p class="subtitle">
+        本页按你提供的八字 <strong>丁亥年、丁未月、丁未日、丙午时</strong> 为分析基准。命主为丁火日主，生于未月，原局火土成势，日主根气不弱，带有明显的表达欲、执行欲与自我驱动力。整体命局不属于柔弱犹疑型，反而带着较强的主观性、存在感和结果导向，适合在明确赛道中持续发力。
+      </p>
+
+      <div class="meta">
+        <div class="meta-item">
+          <strong>命主信息</strong>
+          陈海燕，女，2007 年 7 月 12 日中午 12 点 30 分，出生于四川资阳。
+        </div>
+        <div class="meta-item">
+          <strong>四柱八字</strong>
+          丁亥年，丁未月，丁未日，丙午时。
+        </div>
+        <div class="meta-item">
+          <strong>命局关键词</strong>
+          丁火日主，火土偏旺，自我驱动强，情绪感知细，行动意愿高。
+        </div>
+        <div class="meta-item">
+          <strong>分析重点</strong>
+          事业、感情、健康，以及 2025 年与 2026 年的极详细流年分析。
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局总览</h2>
+        <span class="tag">先看整体人格与走势底色</span>
+        <p>
+          丁火日主见年干、月干再透丁火，时干透丙火，火势十分明显，说明命主自我意识强，表达能力和存在感都不弱。地支两见未土，时支午火，形成火土相连的结构，意味着做事有持续性，也有较强的意志和执行力。年支亥水给原局带来一部分调和，使得命主并非单纯急躁，而是内里其实也有敏感、细腻、会反复思量的一面。
+        </p>
+        <ul>
+          <li><span class="good">优势：</span>行动性强，不喜欢长期被动等待，适合主动争取机会。</li>
+          <li><span class="good">优势：</span>感染力和表达力较好，容易在群体中形成辨识度。</li>
+          <li><span class="warn">短板：</span>火旺时情绪起伏会更明显，容易因为心急或情绪上头影响判断。</li>
+          <li><span class="warn">短板：</span>主观性较强，若遇到不认可的人和事，容易出现抗拒或硬顶。</li>
+        </ul>
+        <div class="highlight">
+          命主的人生主线不是“慢慢等机会”，而是“靠主动性、表达力和持续投入把机会做出来”。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业分析</h2>
+        <span class="tag">事业是最值得重视的领域</span>
+        <p>
+          这张命盘的事业特征非常鲜明。丁火旺，说明命主对表现、价值感、被看见、被认可有天然需求，不太适合长期待在完全没有反馈、没有上升感的环境里。未土重，则说明她并不是只有热情，没有落地，反而具备把事情做实、做完、做出结果的能力。因此事业上最适合的路径是：在有标准、有竞争、有舞台的环境中，靠稳定输出逐渐站住位置。
+        </p>
+        <ul>
+          <li><span class="good">适合方向：</span>教育培训、传媒内容、策划运营、品牌宣传、项目执行、管理协调、设计表达、主持表达、市场推广、新媒体、活动统筹等。</li>
+          <li><span class="good">适合模式：</span>先在体系化平台中积累经验，再逐步转向更有主导权的位置。</li>
+          <li><span class="warn">不宜长期停留：</span>反馈极慢、流程极僵化、表达空间小、个人价值感长期被压着的岗位。</li>
+          <li><span class="alert">事业风险：</span>有时因为不服输和想证明自己，容易硬扛过多任务，造成情绪和精力透支。</li>
+        </ul>
+        <p>
+          命主的事业上限并不低，关键不在于有没有能力，而在于能不能把锋芒和耐力放进正确赛道。只要平台能容纳她的主动性，这类命局越到后面越有做出成绩的可能。
+        </p>
+        <div class="highlight">
+          事业上的核心课题，是把“我想做好”变成持续稳定的专业输出，而不是只在状态好时爆发。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">感情分析</h2>
+        <span class="tag">热烈、敏感，也需要被理解</span>
+        <p>
+          感情上，丁火命主通常比较重感觉，也重互动氛围。命局火多，说明内在情感表达需求不低，一旦喜欢上一个人，不会完全无动于衷，心里会有明显波澜。只是两见未土又让她不是纯冲动型，会在投入前夹杂观察、考量和防备，因此表面上可能看起来有主见，但真正进入感情前还是会反复确认。
+        </p>
+        <ul>
+          <li><span class="good">感情特点：</span>有热度、有投入感，喜欢有回应、有互动、有明确态度的关系。</li>
+          <li><span class="good">择偶偏好：</span>容易被有能力、稳定、靠谱，同时又能给到情绪价值的人吸引。</li>
+          <li><span class="warn">相处问题：</span>在意时会更敏感，若对方忽冷忽热，命主很容易内耗。</li>
+          <li><span class="warn">隐性模式：</span>表面强势，内里其实很需要被重视，如果长期得不到回应，会很快降温甚至切断。</li>
+        </ul>
+        <div class="highlight">
+          命主不适合长期处在模糊关系里。感情对她来说，不只是心动，更要有明确态度、稳定陪伴和现实兑现。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">健康分析</h2>
+        <span class="tag">简单看体质倾向</span>
+        <p>
+          原局火土偏旺，健康上要简单留意火气偏盛、作息失衡和情绪积压后的身体反馈。常见关注点多在睡眠、上火、脾胃、口腔、内分泌波动，以及压力大时的疲惫感。整体底盘不算差，但越忙越要避免熬夜和情绪硬撑。
+        </p>
+        <ul>
+          <li><span class="good">基础体质：</span>精力恢复能力不差，状态好时行动力和体能都不错。</li>
+          <li><span class="warn">留意方向：</span>睡眠、脾胃、情绪烦躁、上火问题。</li>
+          <li><span class="alert">年度提醒：</span>火旺之人最怕长期晚睡和情绪堆压。</li>
+        </ul>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 年详细分析</h2>
+        <span class="tag">乙巳流年 / 火势再起，事业与感情都被激活</span>
+
+        <div class="year-block">
+          <h3>2025 年整体主线</h3>
+          <div class="pill-row">
+            <span class="pill">乙木透出</span>
+            <span class="pill">巳火到位</span>
+            <span class="pill">表达力增强</span>
+            <span class="pill">主动性上升</span>
+          </div>
+          <p>
+            2025 年为乙巳年。乙木出现，对丁火日主来说有生扶意味，像是给火增加燃料；巳火到位，又进一步推动原局火势。这意味着 2025 年是非常容易“动起来”的一年，命主会比平时更有表达欲、更有行动意愿，也更想通过成绩、关系、选择去证明自己。对外部世界的参与感会明显增强。
+          </p>
+          <p>
+            这一年不会太安静。事情会变多，心也会变活，想法会增多，主观意愿会更强。若方向明确，这一年非常适合积累成绩和争取机会；若方向不清，火势过旺也容易让人忙很多，却未必都忙在关键处。
+          </p>
+        </div>
+
+        <div class="year-block">
+          <h3>2025 年事业详解</h3>
+          <p>
+            对事业而言，2025 年是明显的启动年、抬升年、可见度增强年。命主原局火旺，本就适合在需要主动性、表达力和存在感的环境里发挥，到了 2025 年，这种倾向会更明显。她会更想争取、更想表现、更不甘于只是待在角落里完成基础任务。若当年处于学业向职业衔接、能力积累、阶段转折的时期，这一年往往能感觉到“机会和压力一起变多”。
+          </p>
+          <p>
+            从正面看，2025 年利于表现、利于被看见、利于主动争取项目、任务、成绩、资源，也利于参加考试、竞赛、展示、面试、平台筛选等。命主在这一年更容易通过外显表现赢得关注。如果此前一直比较压着自己，2025 年会明显想要站出来。
+          </p>
+          <p>
+            但从另一面看，火旺也会带来“急”。命主容易因为太想把事情做好，反而给自己过大压力；也可能因为别人达不到自己的节奏，而出现烦躁、急于下判断、与人磨合困难的情况。因此 2025 年事业上的真正关键，不只是冲，而是“有方向地冲”。所有争取都要围绕长期价值，而不是只看一时成败。
+          </p>
+          <ul>
+            <li><span class="good">事业机会：</span>适合主动争取核心机会、展示机会、负责机会，容易被老师、上级、平台看到。</li>
+            <li><span class="good">能力提升：</span>表达、统筹、执行、组织、临场表现都会比平时更容易被激发出来。</li>
+            <li><span class="warn">工作学习压力：</span>任务变多后，心态容易急，容易出现“我已经很努力了却还不满意”的状态。</li>
+            <li><span class="warn">人际协作问题：</span>若对同伴效率不满，容易把不耐烦带进沟通，影响合作质量。</li>
+            <li><span class="alert">最大风险：</span>把每件事都当成必须赢的战役，导致精力分散、情绪起伏大，最后反而影响发挥。</li>
+          </ul>
+          <div class="highlight">
+            2025 年的事业关键词，不是“低调”，而是“主动争取、精准发力”。命主这一年很适合被看见，但前提是要学会把表现欲变成持续成果，而不是短时冲刺。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2025 年感情详解</h3>
+          <p>
+            感情上，2025 年也是明显被激活的一年。乙木生火、巳火助火，会让命主对情绪互动、关系热度、陪伴感的需求比平时更强。简单说，这一年会更容易心动，也更容易在关系中投入注意力。若身边有让自己在意的人，2025 年通常不会像过去那样完全藏着，而是更容易表现出在意、想靠近、想确认的倾向。
+          </p>
+          <p>
+            但命主的感情并不是纯感性直冲型。原局未土重，说明她还是会看现实、看态度、看对方是否稳定。因此 2025 年虽然桃花感和互动欲上升，但真正能让她持续投入的，仍然是那些能给出明确回应、让她感到被尊重和被重视的人。若只是暧昧、忽冷忽热、说得多做得少，这一年反而会加剧命主的不安和失望。
+          </p>
+          <p>
+            在关系里，命主这一年容易出现一种状态：一旦在意，就会特别在意回应速度、态度变化、相处热度。优点是情感真挚，缺点是容易因为对方一个小变化而多想。因此 2025 年感情最重要的，不只是有没有机会，而是有没有稳定的沟通和节奏。
+          </p>
+          <ul>
+            <li><span class="good">感情机会：</span>更容易遇到让自己有明显感觉的人，也更容易推动关系升温。</li>
+            <li><span class="good">适合动作：</span>比起闷着猜，更适合真实表达、逐步确认、让关系走向清晰。</li>
+            <li><span class="warn">情绪内耗：</span>太在意对方态度时，会容易多想、反复琢磨，甚至先把自己耗进去。</li>
+            <li><span class="warn">相处挑战：</span>若对方不够稳定，命主会在热烈投入和自我保护之间反复拉扯。</li>
+            <li><span class="alert">最大风险：</span>把一时热度当长期承诺，或者因为一时受伤就彻底否定整段关系。</li>
+          </ul>
+          <div class="highlight">
+            2025 年感情最值得把握的，是“真诚但不失边界”。越是有感觉，越要看对方是否真正能给出稳定回应。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2025 年健康简析</h3>
+          <p>
+            2025 年火势上扬，健康上主要注意睡眠质量、上火、脾胃和情绪焦躁。事情多、节奏快时，命主容易晚睡、容易脑子停不下来，也容易出现疲劳感与口腔、咽喉、消化方面的小问题。只要作息稍乱，身体的反馈会很快出现。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2026 年详细分析</h2>
+        <span class="tag">丙午流年 / 火势极旺，事业冲劲最强，感情也更见分晓</span>
+
+        <div class="year-block">
+          <h3>2026 年整体主线</h3>
+          <div class="pill-row">
+            <span class="pill">丙火透干</span>
+            <span class="pill">午火当令</span>
+            <span class="pill">比劫增强</span>
+            <span class="pill">主观性更强</span>
+          </div>
+          <p>
+            2026 年为丙午年，这一年与命主原局的火势形成更强共振。丙火透出，午火当令，再加原局本身已有丁火、丙火、午火、未土，这会让命主整个人的存在感、行动感、竞争感都显著增强。相较于 2025 年是启动与活跃，2026 年更像是全面发力、全面显化的一年。
+          </p>
+          <p>
+            这种流年的好处是力量大、动力强、敢争取、不容易服输；难点则是也更容易急、燥、累、顶、硬。换句话说，2026 年的潜力很大，但对情绪管理、节奏控制、关系经营的要求也更高。如果用得好，是能明显上台阶的一年；用不好，则容易一边进步一边消耗。
+          </p>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年事业详解</h3>
+          <p>
+            事业上，2026 年比 2025 年更强，甚至可以说是命主近两年里更像“冲成绩、冲表现、冲位置”的一年。丙午流年会把命主原本就有的主动性、胜负心、表达欲和执行力进一步放大，因此她在这一年很难满足于平平无奇，更容易想把事情做出明显结果，也更容易因为不甘落后而提高自我要求。
+          </p>
+          <p>
+            这一年特别适合竞争性强、结果导向强、需要主动站出来的场景。例如重要考试、竞赛、项目展示、负责人任务、团队核心角色、平台筛选、能力证明等。命主会比平时更敢争，更愿意承担，也更有冲劲把事情推进到底。若此前在 2025 年已经完成基础积累，那么 2026 年很可能进入“成果被看见”的阶段。
+          </p>
+          <p>
+            但火太旺的另一面，是会显著放大内在压力。命主这一年很容易对自己要求过高，对外界节奏容忍度降低，甚至出现“别人没有我认真”“事情为什么推进这么慢”的烦躁感。若身处竞争环境，这种强烈的主观驱动力会让她更突出；若缺乏合理引导，则也可能因为急于证明、急于出成绩而在细节上失分。
+          </p>
+          <p>
+            2026 年事业上还有一个很重要的特点，就是“更容易被看见，也更容易被比较”。命主的优势是亮眼、主动、执行强，缺点则是如果状态不稳，情绪也会被看见。因此这一年不只是拼能力，也是在拼稳定性。真正能把 2026 年用好的，不是最会冲的人，而是最能边冲边稳的人。
+          </p>
+          <ul>
+            <li><span class="good">事业高点：</span>更容易拿到核心任务、关键表现机会、阶段性成绩和外界认可。</li>
+            <li><span class="good">能力发挥：</span>演讲、表达、组织、带节奏、推进执行、临场应对都会更突出。</li>
+            <li><span class="good">适合动作：</span>争资格、争排名、争资源、争平台、争话语权，前提是方向明确。</li>
+            <li><span class="warn">常见问题：</span>压力越大越想控制全局，导致自己累、他人也感到压迫。</li>
+            <li><span class="warn">细节隐患：</span>过于重视速度和结果时，容易忽略合作关系和持续节奏。</li>
+            <li><span class="alert">最大风险：</span>为了证明自己把战线拉太长，最后出现过劳、情绪爆发、发挥失常或与关键人物硬碰硬。</li>
+          </ul>
+          <div class="highlight">
+            2026 年是命主事业最值得发力的一年之一。它不是普通的“忙”，而是有机会把存在感、能力和成绩同时推高的一年。真正的胜负手，在于能不能稳住火气，把冲劲变成成果，而不是变成内耗。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年感情详解</h3>
+          <p>
+            感情上，2026 年与 2025 年相比，会更直接、更强烈，也更容易见分晓。命主这一年会更清楚自己喜不喜欢、想不想继续、值不值得投入。若 2025 年是一种“心动和试探并行”的状态，那么 2026 年更像是“我要不要把这段关系真正推进下去”的一年。
+          </p>
+          <p>
+            对单身者而言，2026 年并不是没有机会，反而可能因为命主个人状态更显眼，吸引力也会增强。但问题在于，她会更挑，也更不愿意把时间浪费在模糊、拖延、说不清楚的关系里。她会更偏向要一个态度明确、回应稳定、愿意拿出行动的人。遇到不上心、态度反复、喜欢吊着人的对象，命主在 2026 年反而更可能迅速冷下来。
+          </p>
+          <p>
+            对已有好感或已有关系的人来说，2026 年是关系推进与考验并存的一年。推进在于命主更愿意表达、更愿意确认，更想知道这段关系是不是认真；考验则在于，火旺时情绪放大，耐心下降，一旦觉得不被重视、不被理解，容易讲话偏重、反应偏急，从而让小问题升级。
+          </p>
+          <p>
+            这一年的感情，不怕热烈，怕的是热烈里缺少稳定。命主很需要“我在意你，你也能让我感到被在意”的双向感。只要这一点不足，哪怕表面相处还热络，命主心里也会逐渐退掉。
+          </p>
+          <ul>
+            <li><span class="good">关系进展：</span>适合确认态度、明确位置、把模糊关系推向更清晰的状态。</li>
+            <li><span class="good">单身机会：</span>个人吸引力更强，更容易被注意到，也更容易吸引主动型对象。</li>
+            <li><span class="warn">情绪挑战：</span>一旦缺乏回应，会更敏感、更容易心急，甚至先说重话再后悔。</li>
+            <li><span class="warn">关系考验：</span>双方若都强势，2026 年特别容易因为沟通方式不柔和而积累摩擦。</li>
+            <li><span class="alert">最大风险：</span>在最想被理解的时候，用了最容易把人推远的表达方式。</li>
+          </ul>
+          <div class="highlight">
+            2026 年感情的关键，不是有没有热度，而是热度能否走向稳定。命主这一年越是在意，越要学会用清楚而不过火的表达去经营关系。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年健康简析</h3>
+          <p>
+            健康方面，2026 年比 2025 年更需要注意。火势极旺时，最常见的是熬夜、心火旺、情绪烦躁、睡眠浅、脾胃受影响、口腔咽喉不适等问题。命主越忙、越想冲的时候，越要防止身体被长期透支。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年总结</h2>
+        <span class="tag">2025 激活，2026 放大</span>
+        <p>
+          对命主来说，2025 年和 2026 年都不是轻飘飘的年份，而是明显带有“向前推”的力量。2025 年更像是事业与感情开始被激活，机会、想法和情绪都在升温；2026 年则是把这种升温进一步放大，事业更容易见成绩，感情更容易见真章，个人状态也更容易被周围看见。
+        </p>
+        <ul>
+          <li>事业上，2025 年适合主动争取、建立节奏，2026 年适合集中发力、拿结果。</li>
+          <li>感情上，2025 年更利于升温和靠近，2026 年更利于确认和筛选。</li>
+          <li>健康上，两年都要防火旺带来的作息失衡，2026 年尤其要防透支。</li>
+          <li>命主最大的优势是主动、能量足、敢表现，最大的挑战是急、硬、容易在高压中情绪放大。</li>
+        </ul>
+        <div class="highlight">
+          这张命盘真正的关键，不是缺少机会，而是如何把强烈的内在动力，稳定地转成事业成绩、关系质量和可持续的生活节奏。
+        </div>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于你提供的八字信息作传统命理语境下的趋势分析，仅供个人参考与自我观察，不作为现实决策的唯一依据。
+    </p>
+  </main>
+</body>
+</html>

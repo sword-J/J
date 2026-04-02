@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李小红命理分析</title>
+  <style>
+    :root {
+      --bg: #f6efe8;
+      --paper: rgba(255, 250, 245, 0.95);
+      --ink: #2f2520;
+      --muted: #6f5e54;
+      --accent: #a25934;
+      --accent-soft: #efdac8;
+      --rose: #b65a69;
+      --line: #dcc8b8;
+      --good: #4d6a52;
+      --warn: #9a6c37;
+      --alert: #8a3f36;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(182, 90, 105, 0.11), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(239, 218, 200, 0.78), transparent 30%),
+        linear-gradient(180deg, #fcf7f2 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 42px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 16px 44px rgba(61, 37, 21, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(239, 218, 200, 0.36);
+      border: 1px solid rgba(220, 200, 184, 0.82);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(239, 218, 200, 0.58), rgba(255, 250, 245, 0.92));
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fdf6ef;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .year-block h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 18px, 1080px);
+        padding-top: 14px;
+      }
+
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析</span>
+      <h1>李小红命理分析</h1>
+      <p class="subtitle">
+        命主为李小红，女，出生于江西。以下内容以你提供的八字“甲申年、癸酉月、丙午日、己丑时”为基础，
+        结合命局五行、感情走势、职业发展、财运节奏，以及 2025 年和 2026 年流年变化进行整理。
+        本页重点放在感情运势，同时强化事业与财运分析。
+      </p>
+      <div class="meta">
+        <div class="meta-item">
+          <strong>日主核心</strong>
+          丙火日主，坐午火帝旺，自身并不弱，内在带有热度、表达力和主观性，做事往往不喜欢太被动。
+        </div>
+        <div class="meta-item">
+          <strong>命局特点</strong>
+          生于酉月金旺之时，年支申、月支酉、时支丑，金土气较重，形成火明而外界压力也重的格局。
+        </div>
+        <div class="meta-item">
+          <strong>性格底色</strong>
+          人有自己的想法，外表不一定沉闷，反而带一点直接和爽快；但在真正重要的事情上，会很在意结果和掌控感。
+        </div>
+        <div class="meta-item">
+          <strong>感情关键词</strong>
+          认真、要回应、要态度、要安全感；看似有热情，实则并不愿意把真心交给不稳定的人。
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局总述</h2>
+        <span class="tag">丙火日主 / 金旺火明 / 爱恨分明</span>
+        <p>
+          丙火坐午，本身有火根，说明命主并不是气弱之人，反而有明确的主见、表达欲和行动感。只是月令在酉，
+          年支又见申，时支为丑，金土偏重，意味着现实压力、规则约束、外界评判一直都存在。
+          这种组合常见的特点是，心里有热度，但做决定不会完全凭感觉。
+        </p>
+        <p>
+          命主做人做事并不喜欢拖泥带水，尤其在情感和事业上，往往希望别人态度明确、节奏清晰。
+          好处是行动力和判断力不差，坏处是情绪上来时容易急，也容易因为对方不够清楚而迅速降温。
+        </p>
+        <div class="highlight">
+          命主的核心课题，是把自身的热度、判断力和掌控欲调成平衡。火太急时容易伤关系，火太压时又容易累自己。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业与财运底盘</h2>
+        <span class="tag">适合走能力兑现型路线</span>
+        <p>
+          丙火命局见金多，往往意味着竞争、标准和结果导向较强。命主适合在讲效率、讲执行、讲成果的环境里成长，
+          越有要求，越容易逼出自己的能力。财星土透己于时，说明现实中的赚钱意识并不弱，也知道稳定和积累的重要性。
+        </p>
+        <ul>
+          <li>职业上适合品牌运营、传媒表达、教育培训、项目推进、销售管理、行政统筹、互联网运营、内容策划、审美与表达相关岗位。</li>
+          <li>财运偏向正财和能力兑现型收入，适合靠岗位价值、专业技能、持续输出换来回报。</li>
+          <li>命主不太适合长期停留在看不到结果、晋升路径模糊的环境里，否则容易心气下降。</li>
+        </ul>
+        <div class="highlight">
+          财运的关键在于把个人表现力变成实际成果，再把成果变成更稳定的收入结构。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">感情深度分析</h2>
+        <span class="tag">本次分析重点</span>
+        <p>
+          对女命丙火来说，水为官杀，也就是伴侣信息。命局月干透癸水，官星明现，说明感情主题并不弱，
+          不是没有异性缘，反而属于容易遇到让自己在意的人，也容易对关系认真投入的类型。只是官星在月干，
+          往往意味着感情会较早进入现实判断，喜欢一个人之后，不会只看浪漫，更会看态度、责任和未来可能性。
+        </p>
+        <p>
+          命主的感情风格不是纯被动，也不是盲目热烈。你会被吸引，也愿意投入，但前提是对方得给出明确回应。
+          一旦对方模糊、拖延、时冷时热，你的热情就会迅速转成失望，甚至直接切断联系。
+          这说明你并不缺感情机会，真正影响结果的是关系里能否建立持续稳定感。
+        </p>
+        <ul>
+          <li><span class="good">有利面：</span>感情态度认真，愿意投入，进入关系后通常希望往稳定方向走，而不是只谈一时感觉。</li>
+          <li><span class="warn">隐忧点：</span>对回应和态度很敏感，若对方表达不足，容易自己先产生不满，再用强硬或冷下来保护自己。</li>
+          <li><span class="alert">高风险点：</span>最怕遇到反复横跳、口头承诺多但行动少的人，这类关系最容易消耗命主情绪。</li>
+        </ul>
+        <p>
+          从命局看，命主适合的对象并不是一味会哄人的类型，而是情绪稳定、做事有交代、愿意承担、说到做到的人。
+          你真正想要的关系，是热情之上还有秩序，心动之外还能落地。
+        </p>
+        <div class="highlight">
+          命主感情运的核心，不是缺缘分，而是需要过滤掉不稳定的人，保留能让自己放心投入的关系。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">职业发展分析</h2>
+        <span class="tag">越做越能出头</span>
+        <p>
+          丙火在这组命局里，最怕不是没机会，而是机会来了之后被环境节奏消耗。你其实具备可见度、表达感和执行心，
+          很适合在需要呈现、推动、沟通、协调的岗位上发力。
+        </p>
+        <ul>
+          <li>职业早期常见的状态是想快点证明自己，对平台、方向和成长空间比较在意。</li>
+          <li>适合边做边积累作品、经验和人脉，不宜长期停在低反馈、低成长的岗位。</li>
+          <li>如果能够把情绪管理和持续性做好，命主在工作中是有机会靠能力被看见的。</li>
+        </ul>
+        <div class="highlight">
+          事业真正的突破点，在于把“想做好”变成稳定输出，而不是只在状态好时发力。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">财运分析</h2>
+        <span class="tag">先靠正财，再谈扩张</span>
+        <p>
+          时干己土透出，说明财运并不空，且更偏向现实、稳扎稳打的收入方式。命主适合先通过专业、岗位、执行能力、
+          持续输出把基础收入稳住，再谈副业、外快或更多收入来源。
+        </p>
+        <ul>
+          <li><span class="good">财运优势：</span>有把兴趣、表达力、执行力转成收益的潜力，适合靠长期积累而不是一时运气。</li>
+          <li><span class="warn">注意事项：</span>情绪波动时容易冲动消费，尤其在社交、外形、兴趣相关支出上要有节制。</li>
+          <li><span class="alert">不利方向：</span>不熟悉领域的跟风投资、短期高风险投机，并不适合命主当前命局节奏。</li>
+        </ul>
+        <div class="highlight">
+          财运最稳的路径，是先建立职业价值，再提高收入质量，而不是先追求快速暴富。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 与 2026 流年详解</h2>
+        <span class="tag">重点看感情、职业与财运</span>
+
+        <div class="year-block">
+          <h3>2025 年 乙巳流年</h3>
+          <div class="pill-row">
+            <span class="pill">印星透出</span>
+            <span class="pill">比肩助火</span>
+            <span class="pill">感情升温</span>
+            <span class="pill">主动性增强</span>
+          </div>
+          <p>
+            2025 年天干乙木为印，地支巳火助身。对丙火日主来说，这一年整体状态会比平时更有精神，也更愿意主动靠近自己想要的东西。
+            乙木能生丙火，巳火又强化自身气势，因此 2025 年是一个明显“动起来”的年份，人会更想谈未来、谈关系、谈发展。
+          </p>
+          <p>
+            感情方面，2025 年属于近两年里更有机会开启关系、提升互动热度的一年。你会比过去更有表达欲，也更容易让别人感受到你的存在感。
+            单身者容易在学习、工作、朋友介绍、社交拓展中出现让自己动心的对象，而且往往不是纯表面好感，而是会迅速进入“值不值得认真看待”的判断。
+          </p>
+          <ul>
+            <li><span class="good">感情机会：</span>更容易遇到让自己愿意花时间了解的人，互动频率和热度上升，桃花有启动迹象。</li>
+            <li><span class="warn">感情隐忧：</span>巳火与原局申金有刑，容易出现吸引很快、摩擦也快的情况，尤其在沟通语气和节奏上要注意。</li>
+            <li><span class="alert">重点风险：</span>若遇到不够稳定或太会画饼的人，2025 年会让你先上头后失望，情绪落差较明显。</li>
+          </ul>
+          <p>
+            已有对象者，2025 年很适合把关系推进一步，比如谈清定位、未来安排、相处边界。
+            但也因为火气旺，容易在小事上急、在沟通里硬，若谁都不肯先缓和，就容易把本来能解决的问题放大。
+          </p>
+          <p>
+            事业方面，2025 年是明显可以积累能力、提升状态的一年。印星帮助学习吸收，巳火增强表现力，
+            所以对考试、实习、转岗、争取项目、建立作品和技能都比较有利。这一年适合多争取、多尝试，靠主动换成长。
+          </p>
+          <ul>
+            <li><span class="good">职业发展：</span>利于学习进修、争取资源、提升专业度，也利于被上级或平台看到。</li>
+            <li><span class="warn">工作压力：</span>事情会多，自己标准也高，容易忙起来后心态急，出现想快点见结果的状态。</li>
+            <li><span class="good">财运节奏：</span>财运开始转活，适合通过兼职、技能、副项目、岗位提升增加收入可能。</li>
+          </ul>
+          <div class="highlight">
+            2025 年感情上的关键是：机会来了就认真互动，别只等对方给满分答案。越真诚、越明确，这一年的桃花越容易落地。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年 丙午流年</h3>
+          <div class="pill-row">
+            <span class="pill">比肩当令</span>
+            <span class="pill">火势最旺</span>
+            <span class="pill">事业冲劲强</span>
+            <span class="pill">感情考验同步</span>
+          </div>
+          <p>
+            2026 年丙午与命主日柱丙午形成同气叠加，火势非常明显。这个年份最大的特征，是自我意识增强、主观判断增强、
+            行动力增强，但同时也更容易急、更容易强、更容易不愿意妥协。放在事业上，这是很好的冲刺年；
+            放在感情上，则既能促成结果，也更容易制造摩擦。
+          </p>
+          <p>
+            感情层面，2026 年并不一定比 2025 年有更多新机会，但它更像定性年。若 2025 年已经有不错的关系基础，
+            2026 年就会走向更明确的讨论，比如是否正式确认、是否能稳定走下去、是否在现实安排上互相配合。
+            如果关系本身不稳，这一年也会更快暴露问题。
+          </p>
+          <ul>
+            <li><span class="good">感情发展：</span>适合明确关系、确定态度、看清对方是否真正愿意长期投入。</li>
+            <li><span class="warn">感情压力：</span>火太旺时表达更直接，容易一急就说重话，或因为对方没及时回应而迅速不耐烦。</li>
+            <li><span class="alert">重点风险：</span>若双方都强、都急、都想占主动，2026 年很容易从热烈变成对冲，关系降温也会很快。</li>
+          </ul>
+          <p>
+            对单身者来说，2026 年更适合质量筛选，而不是数量扩张。命主这一年对关系要求会更明确，
+            也更不愿意浪费时间在模糊关系上。遇到不稳定的人，反而会更快做出切断。
+          </p>
+          <p>
+            事业方面，2026 年是很强的发力年。比肩和午火叠加，说明竞争意识、存在感、行动力都会被放大，
+            很适合争表现、冲结果、做项目、拿名次、争岗位、出作品。只要方向明确，这一年职业上有明显上升空间。
+          </p>
+          <ul>
+            <li><span class="good">职业发展：</span>利于冲成绩、冲名额、冲核心机会，适合让自己的能力更被看见。</li>
+            <li><span class="warn">财运特点：</span>收入兑现能力比 2025 年更强，但花钱也更容易随着社交、心情、生活品质需求上升。</li>
+            <li><span class="warn">需要控制：</span>不要让工作冲劲和情绪反应同时失控，否则会出现事业往上走、关系往下掉的情况。</li>
+          </ul>
+          <div class="highlight">
+            2026 年感情经营的重点不是“有没有人追”，而是“能不能在热度之中保持分寸”。越能稳住脾气，越能稳住关系。
+          </div>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年感情结论</h2>
+        <span class="tag">2025 更利开启，2026 更利确认</span>
+        <p>
+          从感情走势看，2025 年更像是缘分开始浮现、互动升温、关系启动的一年；2026 年则更像把关系带进现实层面，
+          要求态度明确、投入明确、未来明确的一年。简单说，2025 适合靠近，2026 适合定下。
+        </p>
+        <ul>
+          <li>单身者：2025 年宜多接触、多了解、多建立真实互动；2026 年宜筛选和确认，不宜把模糊关系拖太久。</li>
+          <li>有对象者：2025 年适合谈清相处方式和未来打算；2026 年重点看双方是否能把承诺落地。</li>
+          <li>若遇到旧情或反复拉扯对象：2025 年可能再度升温，2026 年则更容易出现最终取舍。</li>
+        </ul>
+        <div class="highlight">
+          命主未来两年的感情主线，不是缺少机会，而是如何把心动筛成结果，把热情稳成长期关系。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">实用建议</h2>
+        <span class="tag">把运势落到行动</span>
+        <ul>
+          <li>感情上最忌一边在意、一边不说，尤其 2025 年和 2026 年，越重要的关系越要清楚表达需求。</li>
+          <li>2025 年若遇到合适对象，宜增加见面和持续沟通，不要靠猜测维持热度。</li>
+          <li>2026 年若关系进入现实讨论期，重点看对方是否稳定、是否负责、是否能兑现，不要只看情绪浓度。</li>
+          <li>职业上适合主动争取机会，把学习、作品、经验和人脉同步积累，财运会跟着职业价值一起上升。</li>
+          <li>控制情绪消费和面子消费，尤其在压力大或心情波动时，别让花钱变成缓解焦虑的主要方式。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于你提供的八字信息作传统命理语境下的趋势分析，仅供个人参考与自我观察，不作为现实决策的唯一依据。
+    </p>
+  </main>
+</body>
+</html>

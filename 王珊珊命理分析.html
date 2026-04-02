@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王珊珊命理分析</title>
+  <style>
+    :root {
+      --bg: #f7f0e8;
+      --paper: rgba(255, 251, 246, 0.94);
+      --ink: #2f241f;
+      --muted: #6f5d53;
+      --accent: #9f5732;
+      --accent-soft: #efd8c7;
+      --rose: #b05c72;
+      --line: #dec9b8;
+      --good: #4f6b55;
+      --warn: #9a6b38;
+      --alert: #8b3f37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(176, 92, 114, 0.12), transparent 28%),
+        radial-gradient(circle at left 18%, rgba(239, 216, 199, 0.72), transparent 30%),
+        linear-gradient(180deg, #fdf8f2 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 42px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 18px 48px rgba(58, 34, 23, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(239, 216, 199, 0.35);
+      border: 1px solid rgba(222, 201, 184, 0.85);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(239, 216, 199, 0.58), rgba(255, 251, 246, 0.92));
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .year-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fdf7ef;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 14px;
+    }
+
+    .year-block h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 18px, 1080px);
+        padding-top: 14px;
+      }
+
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析</span>
+      <h1>王珊珊命理分析</h1>
+      <p class="subtitle">
+        命主为王珊珊，女，出生于福建。以下内容以你提供的八字“癸未年、乙丑月、甲申日、庚午时”为基础，
+        从命局结构、感情走势、职业发展、财运节奏以及 2025 年与 2026 年流年变化进行整理。
+        本页重点放在感情运势，同时兼顾事业与财运。
+      </p>
+      <div class="meta">
+        <div class="meta-item">
+          <strong>日主核心</strong>
+          甲木日主，生于丑月寒土之中，坐申金，时上庚金透出，木气不算轻浮，属于内心有主见、外在受约束的格局。
+        </div>
+        <div class="meta-item">
+          <strong>命局特点</strong>
+          官杀金明显，财星土也不弱，年干癸水与月干乙木提供滋养，形成“先受压，再成长，再求稳定”的人生节奏。
+        </div>
+        <div class="meta-item">
+          <strong>性格底色</strong>
+          人并不软弱，反而有判断力、边界感和自我要求；只是很多情绪不会立刻说出来，容易给人冷静甚至防备感。
+        </div>
+        <div class="meta-item">
+          <strong>感情关键词</strong>
+          慢热、认真、挑对象标准不低，重安全感，也重对方是否有担当；一旦投入，会希望关系有明确未来。
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局总述</h2>
+        <span class="tag">甲木日主 / 官星偏强 / 财官同见</span>
+        <p>
+          甲木生于丑月，本身处在寒湿土重的环境里，日支坐申，时干又见庚，说明命主的人生并不是特别松弛的路线，
+          反而较早就会感受到现实规则、竞争压力和外部标准。这样的命局，做人做事通常不轻率，越重要的决定越会反复衡量。
+        </p>
+        <p>
+          好处是稳，责任心不差，也有执行力；隐忧则是内在压力较重，容易把“我在意”表现成“我谨慎”或“我先观察”。
+          尤其在关系里，命主不是没有情感，而是很难一开始就完全放松下来。
+        </p>
+        <div class="highlight">
+          命主的核心课题，不是机会少，而是如何在现实感、警惕心和高标准之间，保留柔软与持续表达。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业与财运底盘</h2>
+        <span class="tag">适合走稳中上升路线</span>
+        <p>
+          对甲木女命来说，官杀旺往往意味着环境要求高、他人标准高，也意味着更容易被推着成长。命主适合在有规则、有考核、
+          有明确晋升路径的体系中发力，而不是长期待在完全松散、全靠情绪推动的环境。
+        </p>
+        <ul>
+          <li>职业上适合运营管理、项目协调、教育培训、行政组织、金融支持、审计法务、人事统筹、医护服务、内容策划等偏稳定型方向。</li>
+          <li>财星在原局不弱，属于能通过稳定工作、持续积累、资源整合逐步见财的类型，不太适合高波动、重投机的求财方式。</li>
+          <li>命主赚钱逻辑偏“凭能力与位置换收入”，越往后越适合靠岗位价值、专业度、责任权重来抬升财运。</li>
+        </ul>
+        <div class="highlight">
+          财运的关键不在一时偏财，而在职业路径选对后，收入会随着稳定性和承担力一起抬升。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">感情深度分析</h2>
+        <span class="tag">本次分析重点</span>
+        <p>
+          女命看感情，官星往往代表伴侣信息。命主八字中庚金透时、申金坐日，官星力量并不弱，
+          这说明并非没有异性缘，反而属于会遇到条件尚可、能力不差、存在现实感的对象类型。只是因为官星偏强，
+          感情里也更容易带来压力、审视、拘束感，容易在“想靠近”和“怕失望”之间来回。
+        </p>
+        <p>
+          命主通常不会因为一时情绪就轻易投入。前期会观察对方是否靠谱、是否说到做到、是否有长期打算。
+          这让你在感情里不容易乱来，但也容易错过节奏。因为很多时候，你心里已经有判断，却不一定会及时表达态度，
+          导致关系停在试探、暧昧或各自猜测里。
+        </p>
+        <ul>
+          <li><span class="good">有利面：</span>认真，重承诺，不轻浮；一旦确认关系，愿意为长期稳定投入精力与责任。</li>
+          <li><span class="warn">隐忧点：</span>容易把防备感藏成冷淡，把失望藏成不回应；关系越重要，越不想先示弱。</li>
+          <li><span class="alert">高风险点：</span>遇到强势、控制欲重、情绪表达粗糙的人时，容易形成“对方施压，你更沉默”的消耗型关系。</li>
+        </ul>
+        <p>
+          从命局看，命主适合的对象并不是单纯嘴甜或热闹型，而是情绪稳定、做事有分寸、愿意兑现、能给安全感的人。
+          你真正需要的，不是轰烈开场，而是稳定、明确、能一起往后走的关系。
+        </p>
+        <div class="highlight">
+          命主感情运并不差，真正影响结果的不是“有没有缘分”，而是“遇到合适的人时，能不能把关系从观察推进到确认”。 
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">职业发展分析</h2>
+        <span class="tag">先稳住，再上行</span>
+        <p>
+          甲木坐申，遇庚金，意味着职业路径上很难一直处在完全舒适区。命主反而是在压力中更容易长本事的人，
+          越是有制度、竞争、要求的地方，越能逼出执行力与成长速度。
+        </p>
+        <ul>
+          <li>早期职业发展常见现象是责任先来、轻松感后到，容易比同龄人更早感到“要尽快站稳”。</li>
+          <li>适合建立专业壁垒，不宜频繁跳来跳去；只要赛道选对，三到五年后优势会更明显。</li>
+          <li>与上级、制度、流程打交道的能力，是命主未来抬升位置的重要筹码。</li>
+        </ul>
+        <div class="highlight">
+          命主更适合把职业当成长期经营，而不是短期试错游戏。位置越稳，财运越稳。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">财运分析</h2>
+        <span class="tag">以正财为主，重累积</span>
+        <p>
+          财星土在命局有根，说明现实层面的收入意识并不弱，也知道钱需要靠结构、靠持续性去攒。命主不是那种特别冲动消费、
+          完全不顾后果的人，反而更容易把金钱和安全感联系在一起。
+        </p>
+        <ul>
+          <li><span class="good">财运优势：</span>适合通过稳定职位、长期合作、技能变现、证书提升、岗位升级来增收。</li>
+          <li><span class="warn">注意事项：</span>容易因情绪压力而出现阶段性报复性消费，或为了照顾关系而让利过多。</li>
+          <li><span class="alert">不利方向：</span>高频投机、情绪性跟风、对不熟悉项目过快投入，都不算命主的强项。</li>
+        </ul>
+        <div class="highlight">
+          对命主来说，财运最稳的打法是先稳职业，再稳现金流，再谈扩大收益，不宜本末倒置。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 与 2026 流年详解</h2>
+        <span class="tag">重点看感情，其次看事业与财运</span>
+
+        <div class="year-block">
+          <h3>2025 年 乙巳流年</h3>
+          <div class="pill-row">
+            <span class="pill">比劫透出</span>
+            <span class="pill">食伤生财启动</span>
+            <span class="pill">感情主动性增强</span>
+            <span class="pill">节奏偏快</span>
+          </div>
+          <p>
+            2025 年天干见乙木，为比劫，地支巳火到位。对甲木日主而言，这一年明显不是静止的一年，
+            人会比平时更有行动心、更想推动事情，也更容易把注意力放到自我价值、外在表现、关系变化和未来安排上。
+            这一年最大的特点是“动”，不论感情还是职业，都会比原来更需要你主动做判断。
+          </p>
+          <p>
+            感情方面，2025 年是命主近两年中较有机会开启、靠近、升温的一年。巳火会带动表达欲与互动感，
+            使你不再像原局那样一味观察，反而更容易心动，也更容易被别人注意到。单身者有望在工作协作、学习环境、
+            朋友牵线、社交拓展中遇到让自己在意的人。
+          </p>
+          <ul>
+            <li><span class="good">感情机会：</span>有新缘分浮现的可能，尤其容易遇到条件不差、行动力较强、现实感较重的对象。</li>
+            <li><span class="warn">感情隐忧：</span>比劫透出时，自己主观判断会增强，容易一边靠近一边挑剔，导致关系推进后又反复犹豫。</li>
+            <li><span class="alert">重点风险：</span>巳与申之间有刑意，关系里容易出现猜测、急躁、沟通节奏不一致，热度有了，但稳定感未必同步跟上。</li>
+          </ul>
+          <p>
+            已有对象者，2025 年更像“把问题摆到台面上”的一年。好处是关系可以更明确，坏处是也更容易因为现实安排、
+            联系频率、未来预期不一致而起摩擦。如果处理得好，这年能让关系更清楚；处理不好，则会把暧昧、拖延和误会放大。
+          </p>
+          <p>
+            事业方面，2025 年是明显可以动起来、争取机会的一年。比劫透出意味着竞争感增强，也代表同辈比较、岗位机会、项目争夺会增加。
+            如果命主正处在找工作、转岗、争取实习、争取核心任务的阶段，这一年比坐等更适合主动出击。
+          </p>
+          <ul>
+            <li><span class="good">职业发展：</span>适合争取新机会、换更能成长的平台、主动承担可见度更高的工作内容。</li>
+            <li><span class="warn">工作压力：</span>容易觉得事情多、人也杂，既想证明自己，又容易被比较和竞争消耗。</li>
+            <li><span class="good">财运节奏：</span>财运开始有起色，尤其利于通过兼职、技能、岗位变化带来收入弹性。</li>
+          </ul>
+          <div class="highlight">
+            2025 年感情最重要的建议是：有好感时别只观察，要增加持续联系；有问题时别冷处理，要尽早说清边界和态度。
+            这一年有缘分，也有筛选，越明确越顺。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年 丙午流年</h3>
+          <div class="pill-row">
+            <span class="pill">食伤火旺</span>
+            <span class="pill">表达增强</span>
+            <span class="pill">事业冲劲上升</span>
+            <span class="pill">感情进入定性期</span>
+          </div>
+          <p>
+            2026 年丙午，火势明显上升。对甲木而言，火为食伤，代表表达、输出、才华释放、个人意志与行动呈现。
+            这意味着命主在 2026 年会更想做自己、更想把想法说出来，也更希望事情有结果。这种力量放在事业上是好事，
+            放在感情上则会让关系更快进入“要不要定下来、值不值得继续”的阶段。
+          </p>
+          <p>
+            感情层面，2026 年并不一定比 2025 年桃花更多，但更像定局年。若 2025 年已经认识了合适对象，
+            2026 年会走向更实际的话题，比如关系定位、相处习惯、未来安排、现实投入是否匹配。适合的关系会更稳，
+            不适合的关系也会更快暴露问题。
+          </p>
+          <ul>
+            <li><span class="good">感情发展：</span>有利于把暧昧关系推进到更明确的状态，也利于看清对方是否真能承担关系。</li>
+            <li><span class="warn">感情压力：</span>火旺时自己表达更直接，容易说重话、急下结论，关系中的摩擦感会比 2025 年更明显。</li>
+            <li><span class="alert">重点风险：</span>若对方不稳定、承诺跟不上、情绪管理差，2026 年很容易形成一次看清、一次决断的局面。</li>
+          </ul>
+          <p>
+            对单身者而言，2026 年不算完全没有机会，但重点不在“数量”，而在“质量”。相比广撒网，这一年更适合清楚筛选，
+            明确自己不要什么。如果有人反复拉扯、态度不定，这一年继续拖着只会更耗神。
+          </p>
+          <p>
+            事业方面，2026 年比 2025 年更有冲劲，也更容易出成绩。食伤旺意味着表现欲、产出欲、竞争意识更明显，
+            很适合考试考证、作品输出、项目呈现、争取名额、主动展示能力。只要方向对，这一年职业上是可见度提升的一年。
+          </p>
+          <ul>
+            <li><span class="good">职业发展：</span>利于出成果、做展示、争取认可，适合把前期积累转成更明确的成绩和回报。</li>
+            <li><span class="warn">财运特点：</span>收入机会比前一年更能落实，但也容易因为社交、形象、兴趣、情绪缓解而增加花销。</li>
+            <li><span class="warn">需要控制：</span>忙起来后容易感情和工作两头拉扯，若节奏失衡，会出现赚钱更努力、关系更疲惫的情况。</li>
+          </ul>
+          <div class="highlight">
+            2026 年感情经营的关键词不是“追”，而是“定”。合适的人会在这一年变得更清楚，不合适的人也会更难继续模糊下去。
+          </div>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年感情结论</h2>
+        <span class="tag">2025 更利开启，2026 更利定性</span>
+        <p>
+          如果只看感情走势，2025 年更像是缘分浮现、互动增加、关系启动的一年；2026 年则更像考验关系质量、
+          要求明确承诺和现实匹配的一年。简单说，2025 更适合靠近，2026 更适合看清。
+        </p>
+        <ul>
+          <li>单身者：2025 年宜增加接触面和联系密度，遇到合适对象不要只停在观察；2026 年宜筛选和确认，不宜长期反复拉扯。</li>
+          <li>有对象者：2025 年适合谈清关系边界、未来计划、相处习惯；2026 年重点看能否兑现、能否稳定、能否一起扛现实。</li>
+          <li>若有旧情或暧昧对象：2025 年可能再度互动，2026 年则更容易出现最终去留，不利长期模糊。</li>
+        </ul>
+        <div class="highlight">
+          对命主来说，真正能提升感情运的，不是被动等桃花，而是及时表达、主动确认、减少冷处理。你越清楚，感情越顺。
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">实用建议</h2>
+        <span class="tag">把运势落到行动</span>
+        <ul>
+          <li>感情上少用沉默试探对方，尤其在 2025 年和 2026 年，越重要的关系越需要明确回应。</li>
+          <li>2025 年出现合适对象时，宜稳定聊天频率、增加见面和真实互动，不宜拖成长期猜测。</li>
+          <li>2026 年若关系走到现实讨论阶段，重点看对方是否兑现、是否稳定，而不是只看嘴上态度。</li>
+          <li>职业与财运都适合走稳健路线，先把专业能力和岗位价值做厚，再谈更高收入与更大选择权。</li>
+          <li>花钱时注意情绪消费，尤其在工作压力大或感情波动阶段，避免用消费替代安慰。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于你提供的八字信息作传统命理语境下的趋势分析，仅供个人参考与自我观察，不作为现实决策的唯一依据。
+    </p>
+  </main>
+</body>
+</html>

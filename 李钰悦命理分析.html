@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李钰悦命理分析</title>
+  <style>
+    :root {
+      --bg: #f8f1e8;
+      --paper: rgba(255, 251, 246, 0.95);
+      --ink: #2f241f;
+      --muted: #6a5a50;
+      --accent: #9a5633;
+      --accent-soft: #f0dbc9;
+      --rose: #b45b62;
+      --gold: #b9823f;
+      --line: #e0cbb9;
+      --good: #4d6950;
+      --warn: #9b6b38;
+      --alert: #8c4338;
+      --shadow: 0 18px 52px rgba(61, 37, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at top right, rgba(180, 91, 98, 0.12), transparent 28%),
+        radial-gradient(circle at 0% 25%, rgba(240, 219, 201, 0.8), transparent 34%),
+        linear-gradient(180deg, #fdf8f3 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    .hero,
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px;
+      margin-bottom: 18px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180, 91, 98, 0.14), rgba(180, 91, 98, 0));
+      pointer-events: none;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.18;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(240, 219, 201, 0.35);
+      border: 1px solid rgba(224, 203, 185, 0.9);
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .overview-panel {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(240, 219, 201, 0.38), rgba(255, 251, 246, 0.92));
+    }
+
+    .score {
+      display: grid;
+      gap: 10px;
+    }
+
+    .score-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(224, 203, 185, 0.85);
+      font-size: 14px;
+    }
+
+    .score-item strong {
+      color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex: 0 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .highlight {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(240, 219, 201, 0.62), rgba(255, 251, 246, 0.96));
+      border: 1px solid var(--line);
+    }
+
+    .year-block {
+      padding: 20px;
+      border-radius: 20px;
+      background: #fdf7ef;
+      border: 1px solid var(--line);
+    }
+
+    .year-block + .year-block {
+      margin-top: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .timeline-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(224, 203, 185, 0.85);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .good {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .alert {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .overview,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100%, calc(100% - 18px));
+        padding: 14px 0 28px;
+      }
+
+      .hero,
+      .card {
+        border-radius: 18px;
+      }
+
+      .hero,
+      .card {
+        padding: 18px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      p, ul {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">八字命理分析 / 事业与财运重点</span>
+      <h1>李钰悦命理分析</h1>
+      <p class="subtitle">
+        命局以庚金日主为核心，生于午月火旺之时，原局火势偏强，金处炎夏，喜水土调候、生扶，亦需要稳定的平台与规则来承接个人执行力。整体风格不是慢热保守型，而是带着明显的行动欲、竞争意识和结果导向，一旦方向明确，推进速度很快。
+      </p>
+
+      <div class="meta">
+        <div class="meta-item">
+          <strong>命主信息</strong>
+          李钰悦，女，2001年6月6日上午10点30分，出生于四川省成都市。
+        </div>
+        <div class="meta-item">
+          <strong>四柱八字</strong>
+          辛巳年，甲午月，庚子日，辛巳时。
+        </div>
+        <div class="meta-item">
+          <strong>命局关键词</strong>
+          庚金日主、火势旺、官杀强、子水调候、比劫透出。
+        </div>
+        <div class="meta-item">
+          <strong>本页重点</strong>
+          事业路径、职业发展、财运节奏，以及 2025 与 2026 两年的详细判断。
+        </div>
+      </div>
+
+      <div class="overview">
+        <div class="overview-panel">
+          <h2 class="section-title">核心判断</h2>
+          <p>
+            这类命局最怕方向摇摆、环境失序，最怕在高压和竞争中把自己逼成纯消耗型努力。她并不缺执行力，也不缺扛压能力，真正决定上限的，是能不能进入一个有规则、有标准、有成长阶梯的职业体系，把自己的强输出转成可复利的职业资本。
+          </p>
+          <p>
+            官杀旺而日主不弱，说明命主对成就、位置、认可度比较敏感，天然适合在需要标准、流程、结果、协同的环境中工作。若长期处于低门槛、无成长、全靠情绪和人情驱动的岗位，能力会被浪费，心态也容易烦躁。
+          </p>
+        </div>
+        <div class="score">
+          <div class="score-item"><strong>事业潜力：</strong>中上偏强，越到需要独当一面的阶段越能显出实力。</div>
+          <div class="score-item"><strong>财运模式：</strong>先靠职业收入做厚底盘，再逐步扩展副业或第二收入来源。</div>
+          <div class="score-item"><strong>发展关键：</strong>选对赛道、稳住节奏、避免情绪化跳槽与冲动消费。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 class="section-title">命局结构</h2>
+        <span class="tag">先看底层职业气质</span>
+        <p>
+          庚金日主坐子水，内核并不脆弱，反而有较强的判断和执行能力。年时两透辛金，比劫出现，代表自我要求高，也有不愿轻易服输的一面。月令午火当令，又逢年时巳火，火势明显，说明外部压力、竞争、目标感都比较强，人生路径往往不是闲散松弛型，而是要在压力中逼出能力。
+        </p>
+        <ul>
+          <li><span class="good">优势：</span>做事有决断，行动效率高，适合承担明确指标和阶段性目标。</li>
+          <li><span class="good">优势：</span>官杀旺，责任感和职业心不弱，容易在组织内被看到执行力。</li>
+          <li><span class="warn">短板：</span>火旺时容易急，容易对效率低、配合差、标准模糊的人和事失去耐心。</li>
+          <li><span class="warn">短板：</span>比劫透出，自尊心强，若环境不认可自己，容易产生硬扛或突然切断的反应。</li>
+        </ul>
+        <div class="highlight">
+          命主适合走“专业能力 + 结果导向 + 稳定晋升”的路线，而不是完全凭运气、投机或短线情绪驱动的路径。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">事业分析</h2>
+        <span class="tag">职业发展是命局主线</span>
+        <p>
+          事业是这张命盘的重点领域。官杀旺意味着命主对于职位、成绩、认可、资源分配都有天然感应，往往越进入职场、越接近真实竞争环境，越会被激活。她不是最适合纯自由散漫的类型，更适合有制度、有考核、有成长路径的职业平台。
+        </p>
+        <ul>
+          <li><span class="good">适合方向：</span>运营管理、项目执行、品牌市场、数据协调、金融后台、行政管理、人力发展、教育培训、法务支持、内容策划等需要标准和推进能力的岗位。</li>
+          <li><span class="good">适合模式：</span>在成熟团队中快速累积方法论，再逐渐走向负责项目、带节奏、拿结果的位置。</li>
+          <li><span class="warn">不宜长期停留：</span>完全重复、缺乏晋升空间、收入结构不透明、主要靠关系周旋的岗位。</li>
+          <li><span class="alert">职业风险：</span>情绪上头时容易做“先离开再说”的决定，跳槽若只为逃避压力，往往会把问题带到下一个环境。</li>
+        </ul>
+        <div class="highlight">
+          这类命局真正的职业跃升，不是拼一时冲刺，而是把抗压能力、执行速度和规则意识沉淀成稳定的职场信用。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">财运分析</h2>
+        <span class="tag">先正财，后增量</span>
+        <p>
+          命主的财运更适合通过职业位置、专业能力、项目兑现来获得，而不是靠高风险投机快速放大。原局火旺，财星不算无根，但收入的稳定度高度依赖事业平台和自身状态。当工作顺、节奏稳时，财运同步上升；一旦状态乱、判断急，支出端会先失控。
+        </p>
+        <ul>
+          <li><span class="good">正财来源：</span>工资、绩效、岗位晋升、项目奖金、技能溢价。</li>
+          <li><span class="good">偏财机会：</span>内容副业、技能接单、咨询支持、审美或表达相关副项目，可做但宜在主业稳住之后展开。</li>
+          <li><span class="warn">消费习惯：</span>压力大时容易通过购物、社交消费、形象升级来释放情绪。</li>
+          <li><span class="alert">理财禁区：</span>不熟悉领域的短炒、情绪化投资、跟风型高波动产品。</li>
+        </ul>
+        <div class="highlight">
+          财运最稳的路径，是先把职业价值变现，再谈扩收入，而不是先追求“赚快钱”。
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title">职业建议</h2>
+        <span class="tag">把优势落到现实动作</span>
+        <ul>
+          <li>优先进入有培训、晋升、绩效规则的团队，让努力可以被记录和兑现。</li>
+          <li>不要只做执行层的“救火队员”，要尽早积累可展示的成果案例和项目闭环。</li>
+          <li>适合在 24 到 30 岁之间集中拉高专业壁垒，这几年积累会直接决定后面收入层级。</li>
+          <li>工作上要学会“先拆解再发力”，避免因为急于求成让自己陷入无效加班。</li>
+          <li>财务上建议强制建立储蓄和预算机制，避免收入上升但存不住钱。</li>
+        </ul>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2025 年详细分析</h2>
+        <span class="tag">乙巳流年 / 职业打开年</span>
+        <div class="year-block">
+          <h3>总体判断</h3>
+          <div class="pill-row">
+            <span class="pill">乙木透出</span>
+            <span class="pill">巳火再临</span>
+            <span class="pill">压力与机会并行</span>
+            <span class="pill">适合主动争取</span>
+          </div>
+          <p>
+            2025 年是乙巳年。对命主而言，乙木出现，更多像是把外部规则、任务、学习要求带到台前；巳火再来，则进一步激活原局中的官杀之气。这不是轻松的一年，但却是很适合推进事业的一年。简单说，就是“有要求，也有位置；有压力，也有表现机会”。
+          </p>
+          <p>
+            这一年更容易遇到工作强度上升、标准变高、竞争加剧的情况，但命主恰恰适合在这种环境里成长。如果前期已经有专业基础，2025 年容易被安排更核心的事情；如果此前方向偏模糊，这一年也会逼着她明确赛道。
+          </p>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>上半年</strong>
+              更适合学习、考证、换岗准备、争取进入更好的平台。
+            </div>
+            <div class="timeline-item">
+              <strong>年中阶段</strong>
+              工作节奏会明显变快，容易接到更难但更能出成绩的任务。
+            </div>
+            <div class="timeline-item">
+              <strong>下半年</strong>
+              重点看结果兑现，能不能把辛苦真正落成收入、头衔或资源。
+            </div>
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2025 年职业发展</h3>
+          <p>
+            2025 年最值得抓的是“平台机会”和“岗位升级”。如果命主当下还在相对初级的位置，这一年适合主动竞争更高要求的岗位，因为越是标准化、结果化的场景，越容易把她的能力放大出来。若考虑跳槽，2025 年适合为成长和资源跳，而不是为短期轻松跳。
+          </p>
+          <ul>
+            <li><span class="good">有利事项：</span>求职、晋升、争取更重要项目、考证、培训、建立个人作品集或成果档案。</li>
+            <li><span class="good">能力放大点：</span>执行效率、扛压能力、面对复杂任务时的推进力。</li>
+            <li><span class="warn">常见问题：</span>事情一多就容易急躁，沟通语气偏硬，可能因为不耐烦而影响合作关系。</li>
+            <li><span class="warn">换工作建议：</span>可以动，但要看平台的成长空间、直属上级的专业度、岗位职责清晰度，不能只看表面薪资。</li>
+          </ul>
+          <div class="highlight">
+            2025 年是“用压力换资历”的年份。只要方向对，这一年累一点并不吃亏，反而容易换来后面两三年的职业台阶。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2025 年财运</h3>
+          <p>
+            财运方面，2025 年更像一个“收入结构开始抬头，但钱不一定立刻留得住”的年份。工作机会带动收入提升的概率高于意外财。也就是说，财运主要来自岗位价值提升、绩效增长、能力兑现，而不是横财。
+          </p>
+          <ul>
+            <li><span class="good">正向表现：</span>工资提升、奖金增加、项目收入改善、因能力提升而获得更高议价。</li>
+            <li><span class="warn">支出压力：</span>学习培训、形象投入、通勤生活成本、社交开销会同步上升。</li>
+            <li><span class="alert">资金风险：</span>切忌为了追求更快回报去做高波动投资，2025 年的重点不是冒险，而是把主业收入抬高。</li>
+          </ul>
+          <p>
+            如果能在这一年建立明确预算，例如固定储蓄比例、证书和成长投入预算、娱乐支出上限，那么财运会从“看起来有进账”变成“真正积累下来”。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">2026 年详细分析</h2>
+        <span class="tag">丙午流年 / 发力兑现年</span>
+        <div class="year-block">
+          <h3>总体判断</h3>
+          <div class="pill-row">
+            <span class="pill">丙火透干</span>
+            <span class="pill">午火当令</span>
+            <span class="pill">事业冲刺</span>
+            <span class="pill">财来财去更明显</span>
+          </div>
+          <p>
+            2026 年是丙午年，火气比 2025 年更显、更猛。这一年最大的特征不是外界逼你，而是你自己会更想往前冲、更想做出结果、更想证明自己。对事业来说，这是明显的发力年；对情绪和财务管理来说，也是更需要自控的一年。
+          </p>
+          <p>
+            若 2025 年已经完成准备和铺垫，2026 年往往就是结果开始集中显化的阶段。职位、职责、收入、团队角色，都更容易进入“上台阶”的节奏。但火势过旺也意味着，太着急、太要强、太想一步到位时，反而容易因为判断过硬、沟通过急而损耗机会。
+          </p>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年职业发展</h3>
+          <p>
+            对职业而言，2026 年比 2025 年更像“见成绩”的一年。如果前一年完成了能力储备、平台切换或关键项目进入，那么 2026 年很适合冲晋升、拿头衔、接核心任务、提高议价。命主在这一年存在明显的曝光度提升，容易被看见，也容易被推到更核心的位置上。
+          </p>
+          <ul>
+            <li><span class="good">最有利方向：</span>承担负责人角色、管理项目进度、直接对结果负责、进入核心业务链条。</li>
+            <li><span class="good">升职加薪机会：</span>比 2025 年更强，尤其适合争取明确职级、头衔、薪资包优化。</li>
+            <li><span class="warn">团队协作问题：</span>个人状态强时容易显得压迫感重，要避免“自己能做就觉得别人也该立刻做到”。</li>
+            <li><span class="alert">职业隐患：</span>若急着证明自己，容易答应过量任务，造成过劳、失误或和上级发生硬碰硬。</li>
+          </ul>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>适合冲刺</strong>
+              竞聘、申请调岗、谈薪、拿项目负责人身份。
+            </div>
+            <div class="timeline-item">
+              <strong>适合兑现</strong>
+              把上一年的积累转成简历亮点、可量化结果和收入升级。
+            </div>
+            <div class="timeline-item">
+              <strong>适合克制</strong>
+              避免频繁换方向，避免因一时不顺就切断长期价值。
+            </div>
+          </div>
+
+          <div class="highlight">
+            2026 年是“把位置坐实”的关键年。若能稳住节奏，职业上不只是忙，而是有机会真正进入更高层级。
+          </div>
+        </div>
+
+        <div class="year-block">
+          <h3>2026 年财运</h3>
+          <p>
+            财运方面，2026 年的收入兑现能力通常比 2025 年更强，特别适合通过升职、项目奖金、绩效改善、岗位议价来抬升现金流。问题在于，火旺也会带来“赚得快，花得也快”的倾向，尤其是生活品质升级、社交消费、情绪消费会更明显。
+          </p>
+          <ul>
+            <li><span class="good">收入亮点：</span>更容易因承担核心职责而带来工资和奖金的同步提升。</li>
+            <li><span class="good">副业机会：</span>如果主业已经稳定，可尝试与个人技能强相关的副项目，但不宜贪多。</li>
+            <li><span class="warn">现金流问题：</span>看似收入增长，但若没有预算管理，年底可能会发现结余不如预期。</li>
+            <li><span class="alert">风险点：</span>不适合大额冲动投资，也不适合因为职业向上就同步大幅提高固定生活成本。</li>
+          </ul>
+          <p>
+            2026 年最好的财务动作，是把增量收入的一部分直接沉淀为储蓄或长期配置，让事业上升真正转成可留存资产。
+          </p>
+        </div>
+      </article>
+
+      <article class="card full">
+        <h2 class="section-title">两年结论</h2>
+        <span class="tag">2025 铺路，2026 放大</span>
+        <p>
+          2025 年和 2026 年对命主来说，核心都落在事业和财运上，而且是连续两年向上发力的结构。2025 年更偏向打开局面、进入更高要求环境、积累资历和机会；2026 年则更偏向结果兑现、位置坐实、收入抬升。两年都不是适合松懈的年份，但如果把握得当，这会是职业成长非常关键的一段时间。
+        </p>
+        <ul>
+          <li>如果当前正在择业或准备跳槽，2025 年重平台和成长，2026 年重兑现和谈判。</li>
+          <li>如果当前已经在职，2025 年先抢核心机会，2026 年争取头衔、薪资和资源。</li>
+          <li>财运上最重要的不是有没有进账，而是能不能建立“收入升级后仍能留住钱”的机制。</li>
+          <li>命主未来两年的上升空间不小，但最大的敌人不是机会少，而是急、硬、耗和冲动决策。</li>
+        </ul>
+        <div class="highlight">
+          对这张命盘来说，职业发展本身就是财运发动器。事业跑顺了，财自然会跟上；职业一乱，财务就容易跟着失衡。
+        </div>
+      </article>
+    </section>
+
+    <p class="footer">
+      本页内容基于你提供的八字信息作传统命理语境下的趋势分析，仅供个人参考与自我观察，不作为现实决策的唯一依据。
+    </p>
+  </main>
+</body>
+</html>
